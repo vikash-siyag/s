@@ -1,0 +1,118 @@
+{
+ "generated": "2026-12-12T06:29:08.607Z",
+ "classes": [
+  {
+   "id": "class-11",
+   "title_en": "Class 11",
+   "title_hi": "कक्षा 11",
+   "icon": "🎓",
+   "order": 11,
+   "subjects": [
+    {
+     "id": "maths",
+     "title_en": "Mathematics",
+     "title_hi": "गणित",
+     "icon": "📐",
+     "order": 1,
+     "chapters": [
+      {
+       "id": "ch-09-straight-lines",
+       "title_en": "Straight Lines",
+       "title_hi": "सरल रेखाएँ",
+       "icon": "📏",
+       "order": 9,
+       "lessons": [
+        {
+         "id": "01-smartboard-short",
+         "file": "01-smartboard-short.html",
+         "type": "html",
+         "title_en": "Smartboard lesson (short)",
+         "title_hi": "स्मार्टबोर्ड पाठ (संक्षिप्त)",
+         "order": 1,
+         "duration": 35,
+         "tags": [],
+         "teacher_notes": ""
+        },
+        {
+         "id": "02-smartboard-full",
+         "file": "02-smartboard-full.html",
+         "type": "html",
+         "title_en": "Smartboard lesson (full)",
+         "title_hi": "स्मार्टबोर्ड पाठ (पूर्ण)",
+         "order": 2,
+         "duration": 45,
+         "tags": [],
+         "teacher_notes": ""
+        },
+        {
+         "id": "03-lesson-complete",
+         "file": "03-lesson-complete.html",
+         "type": "html",
+         "title_en": "Complete lesson",
+         "title_hi": "पूर्ण पाठ",
+         "order": 3,
+         "duration": 45,
+         "tags": [],
+         "teacher_notes": ""
+        },
+        {
+         "id": "04-complete-stepwise",
+         "file": "04-complete-stepwise.html",
+         "type": "html",
+         "title_en": "Complete lesson, step by step",
+         "title_hi": "पूर्ण पाठ, चरण-दर-चरण",
+         "order": 4,
+         "duration": 45,
+         "tags": [],
+         "teacher_notes": ""
+        },
+        {
+         "id": "05-ex-9-3",
+         "file": "05-ex-9-3.html",
+         "type": "html",
+         "title_en": "Exercise 9.3 (Q2–Q17), step reveal",
+         "title_hi": "प्रश्नावली 9.3 (प्र.2–17)",
+         "order": 5,
+         "duration": 60,
+         "tags": [
+          "exercise",
+          "distance",
+          "angle"
+         ],
+         "teacher_notes": ""
+        }
+       ],
+       "hasFormulas": false
+      },
+      {
+       "id": "ch-10-conic-sections",
+       "title_en": "Conic Sections",
+       "title_hi": "शंकु परिच्छेद",
+       "icon": "⭕",
+       "order": 10,
+       "lessons": [],
+       "hasFormulas": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "class-12",
+   "title_en": "Class 12",
+   "title_hi": "कक्षा 12",
+   "icon": "🎓",
+   "order": 12,
+   "subjects": [
+    {
+     "id": "maths",
+     "title_en": "Mathematics",
+     "title_hi": "गणित",
+     "icon": "📐",
+     "order": 1,
+     "chapters": []
+    }
+   ]
+  }
+ ]
+}
