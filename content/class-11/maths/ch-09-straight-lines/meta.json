@@ -1,0 +1,10 @@
+{
+  "title_en": "Straight Lines", "title_hi": "सरल रेखाएँ", "order": 9, "icon": "📏",
+  "lessons": {
+    "01-smartboard-short.html":  {"title_en": "Smartboard lesson (short)", "title_hi": "स्मार्टबोर्ड पाठ (संक्षिप्त)", "duration": 35},
+    "02-smartboard-full.html":   {"title_en": "Smartboard lesson (full)", "title_hi": "स्मार्टबोर्ड पाठ (पूर्ण)", "duration": 45},
+    "03-lesson-complete.html":   {"title_en": "Complete lesson", "title_hi": "पूर्ण पाठ", "duration": 45},
+    "04-complete-stepwise.html": {"title_en": "Complete lesson, step by step", "title_hi": "पूर्ण पाठ, चरण-दर-चरण", "duration": 45},
+    "05-ex-9-3.html":            {"title_en": "Exercise 9.3 (Q2–Q17), step reveal", "title_hi": "प्रश्नावली 9.3 (प्र.2–17)", "duration": 60, "tags": ["exercise","distance","angle"]}
+  }
+}

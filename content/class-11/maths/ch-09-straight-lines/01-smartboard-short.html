@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Straight Lines – Smartboard Class 11</title>
+<meta name="claude:search" content="Smartboard study page for Class 11 NCERT Mathematics Chapter 9, Straight Lines. Shows key concepts and every exercise question with a blank working space, then tap by tap step solutions. Looks like a green chalkboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bd:#1d3b36;--bd2:#15302c;--ch:#f4f1e8;--y:#f6d860;--p:#ff9fb2;--b:#8fd3ff;--line:#ffffff22;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:inherit}html,body{height:100%;margin:0}
+body{background:var(--bd);color:var(--ch);font:clamp(18px,2.1vw,30px)/1.45 Lexend,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;gap:.5rem;align-items:center;padding:.5rem 1rem;background:var(--bd2);flex-wrap:wrap}
+h1{font:700 1.3em Kalam,cursive;margin:0 1rem 0 0;color:var(--y)}
+nav{display:flex;gap:.4rem;flex-wrap:wrap}
+button{font:inherit;color:var(--ch);background:#ffffff14;border:2px solid var(--line);border-radius:.6rem;padding:.3em .8em;cursor:pointer;min-height:44px}
+button:hover{background:#ffffff26}button:focus-visible{outline:3px solid var(--y)}
+button.on{background:var(--y);color:#1d3b36;border-color:var(--y);font-weight:600}
+main{flex:1;overflow:auto;padding:1rem 1.5rem;max-width:1400px;width:100%;margin:auto}
+.q{font:700 1.35em/1.35 Kalam,cursive}.q small{color:var(--y);font-size:.75em;display:block}
+#work{margin-top:.8rem;min-height:46vh;border:3px dashed var(--line);border-radius:1rem;padding:1rem 1.4rem;cursor:pointer;background:repeating-linear-gradient(transparent 0 2.1em,#ffffff12 2.1em calc(2.1em + 1px));position:relative}
+#hint{color:#ffffff88;font-style:italic}
+.st{margin:.35rem 0;padding:.25rem .7rem;border-left:5px solid var(--b);animation:in .35s}
+.st.ans{border-color:var(--p);color:var(--p);font-weight:600;background:#ffffff0d;border-radius:.4rem}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.st{animation:none}}
+footer{display:flex;gap:.5rem;justify-content:space-between;align-items:center;padding:.5rem 1rem;background:var(--bd2);flex-wrap:wrap}
+.pill{color:var(--y)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
+.c{border:2px solid var(--line);border-radius:1rem;padding:.8rem 1.1rem;background:#ffffff0a}
+.c h3{font:700 1.15em Kalam,cursive;color:var(--y);margin:0 0 .3rem}.c p{margin:.2rem 0}
+</style></head><body>
+<header><h1>Straight Lines · Class 11 · Ch 9</h1><nav id="nav"></nav></header>
+<main id="m"></main>
+<footer id="f"><button id="pv">◀ Previous</button><span class="pill" id="info"></span><button id="rs">Reset steps</button><button id="nx">Next ▶</button></footer>
+<script>
+const C=[["Slope","m = tan θ (θ ≠ 90°). Through (x₁,y₁),(x₂,y₂): m = (y₂−y₁)/(x₂−x₁). Horizontal line m = 0; vertical line m undefined."],
+["Parallel and perpendicular","Parallel: m₁ = m₂. Perpendicular: m₁·m₂ = −1."],
+["Angle between lines","Acute angle: tan θ = |(m₂−m₁)/(1+m₁m₂)|. Obtuse angle = 180° − θ."],
+["Axis-parallel lines","y = a (horizontal) and x = b (vertical)."],
+["Point-slope form","y − y₀ = m(x − x₀)"],
+["Two-point form","y − y₁ = [(y₂−y₁)/(x₂−x₁)]·(x − x₁)"],
+["Slope-intercept form","y = mx + c (y-intercept c). With x-intercept d: y = m(x − d)."],
+["Intercept form","x/a + y/b = 1 (x-intercept a, y-intercept b)."],
+["General form","Ax + By + C = 0, with A and B not both zero."],
+["Distance of a point from a line","d = |Ax₁ + By₁ + C| / √(A² + B²)"],
+["Distance between parallel lines","Ax+By+C₁=0 and Ax+By+C₂=0: d = |C₁ − C₂| / √(A² + B²)"],
+["Basics recalled","Distance √[(x₂−x₁)²+(y₂−y₁)²]. Section formula ((mx₂+nx₁)/(m+n), (my₂+ny₁)/(m+n)). Area of triangle ½|x₁(y₂−y₃)+x₂(y₃−y₁)+x₃(y₁−y₂)|. Area = 0 means collinear."]];
+const T=[
+["Exercise 9.1",[
+["Draw the quadrilateral with vertices (−4,5), (0,7), (5,−5), (−4,−2). Find its area.",["Name A(−4,5) B(0,7) C(5,−5) D(−4,−2). Plot and join A→B→C→D. Split along diagonal AC.","Area ABC = ½|−4(7+5) + 0(−5−5) + 5(5−7)| = ½|−48−10| = 29","Area ACD = ½|−4(−5+2) + 5(−2−5) + (−4)(5+5)| = ½|12−35−40| = 31.5","Area = 29 + 31.5 = 60.5 square units"]],
+["Base of an equilateral triangle of side 2a lies on the y-axis, midpoint at the origin. Find the vertices.",["Base ends are a units either side of the origin: (0,a) and (0,−a).","Height = √((2a)² − a²) = √3 a, along the x-axis.","Vertices: (0,a), (0,−a), (√3a, 0) or (−√3a, 0)"]],
+["Find the distance between P(x₁,y₁) and Q(x₂,y₂) when (i) PQ ∥ y-axis, (ii) PQ ∥ x-axis.",["(i) PQ ∥ y-axis means x₁ = x₂, so PQ = √(y₂−y₁)² = |y₂−y₁|","(ii) PQ ∥ x-axis means y₁ = y₂, so PQ = |x₂−x₁|","(i) |y₂−y₁|, (ii) |x₂−x₁|"]],
+["Find a point on the x-axis equidistant from (7,6) and (3,4).",["Let the point be (x,0). Equal distances: (x−7)² + 36 = (x−3)² + 16","x² −14x + 85 = x² − 6x + 25","60 = 8x, so x = 15/2","Point (15/2, 0)"]],
+["Find the slope of the line through the origin and the mid-point of P(0,−4), B(8,0).",["Mid-point = ((0+8)/2, (−4+0)/2) = (4,−2)","Slope = (−2−0)/(4−0)","Slope = −1/2"]],
+["Without Pythagoras, show (4,4), (3,5), (−1,−1) are vertices of a right triangle.",["A(4,4) B(3,5) C(−1,−1). Slope AB = (5−4)/(3−4) = −1","Slope AC = (−1−4)/(−1−4) = 1","Product of slopes AB·AC = −1, so AB ⊥ AC","Right angle at A. Hence a right-angled triangle"]],
+["Find the slope of the line making 30° with the positive y-axis, measured anticlockwise.",["Angle with the x-axis = 90° + 30° = 120°","Slope = tan 120° = −tan 60°","Slope = −√3"]],
+["Without distance formula, show (−2,−1), (4,0), (3,3), (−3,2) form a parallelogram.",["A(−2,−1) B(4,0) C(3,3) D(−3,2). Slope AB = 1/6, slope CD = (2−3)/(−3−3) = 1/6","Slope BC = 3/(−1) = −3, slope AD = 3/(−1) = −3","AB ∥ CD and BC ∥ AD (both pairs of opposite sides parallel)","Hence ABCD is a parallelogram"]],
+["Find the angle between the x-axis and the line joining (3,−1) and (4,−2).",["Slope = (−2+1)/(4−3) = −1","tan θ = −1, θ between 0° and 180°","θ = 135°"]],
+["The slope of a line is double the slope of another. Tangent of the angle between them is 1/3. Find the slopes.",["Let slopes be m and 2m. tan θ = |(2m−m)/(1+2m²)| = |m|/(1+2m²) = 1/3","If m > 0: 2m² − 3m + 1 = 0, so m = 1 or 1/2","If m < 0: 2m² + 3m + 1 = 0, so m = −1 or −1/2","Slopes: (1, 2) or (1/2, 1) or (−1, −2) or (−1/2, −1)"]],
+["A line passes through (x₁,y₁) and (h,k) with slope m. Show k − y₁ = m(h − x₁).",["Slope through the two points: m = (k − y₁)/(h − x₁)","Multiply both sides by (h − x₁)","k − y₁ = m(h − x₁). Shown"]]]],
+["Exercise 9.2",[
+["Write the equations of the x-axis and y-axis.",["Every point on the x-axis has y = 0","Every point on the y-axis has x = 0","x-axis: y = 0. y-axis: x = 0"]],
+["Line through (−4,3) with slope 1/2.",["y − 3 = ½(x + 4)","2y − 6 = x + 4","x − 2y + 10 = 0"]],
+["Line through (0,0) with slope m.",["y − 0 = m(x − 0)","y = mx"]],
+["Line through (2, 2√3) inclined at 75° with the x-axis.",["Slope = tan 75° = 2 + √3","y − 2√3 = (2+√3)(x − 2)","y = (2+√3)x − 4 − 2√3 + 2√3 = (2+√3)x − 4","(2+√3)x − y − 4 = 0"]],
+["Line cutting the x-axis 3 units left of the origin with slope −2.",["x-intercept d = −3, so the line is y = m(x − d)","y = −2(x + 3)","2x + y + 6 = 0"]],
+["Line cutting the y-axis 2 units above the origin, making 30° with the positive x-axis.",["m = tan 30° = 1/√3, c = 2","y = x/√3 + 2","x − √3y + 2√3 = 0"]],
+["Line through (−1,1) and (2,−4).",["Slope = (−4−1)/(2+1) = −5/3","y − 1 = −5/3 (x + 1)","3y − 3 = −5x − 5","5x + 3y + 2 = 0"]],
+["In ΔPQR with P(2,1), Q(−2,3), R(4,5), find the median through R.",["Mid-point of PQ = (0, 2)","Slope of the median through R(4,5) and (0,2) = 3/4","y − 2 = ¾x","3x − 4y + 8 = 0"]],
+["Line through (−3,5) perpendicular to the line through (2,5) and (−3,6).",["Slope of given line = (6−5)/(−3−2) = −1/5","Perpendicular slope = 5","y − 5 = 5(x + 3)","5x − y + 20 = 0"]],
+["A line perpendicular to the segment joining (1,0), (2,3) divides it in the ratio 1 : n. Find its equation.",["Slope of segment = 3, so the required slope = −1/3","Dividing point = ((2+n)/(n+1), 3/(n+1))","y − 3/(n+1) = −⅓ (x − (n+2)/(n+1))","Multiply by 3(n+1): 3(n+1)y − 9 = −(n+1)x + (n+2)","(n+1)x + 3(n+1)y − (n+11) = 0"]],
+["Line with equal intercepts on the axes through (2,3).",["Let x/a + y/a = 1, i.e. x + y = a","(2,3) gives a = 5","x + y − 5 = 0"]],
+["Line through (2,2) with intercepts whose sum is 9.",["x/a + y/b = 1 with b = 9 − a. Through (2,2): 2/a + 2/(9−a) = 1","2(9−a) + 2a = a(9−a), so a² − 9a + 18 = 0, a = 3 or 6","a = 3, b = 6: x/3 + y/6 = 1. a = 6, b = 3: x/6 + y/3 = 1","2x + y − 6 = 0 or x + 2y − 6 = 0"]],
+["Line through (0,2) making 2π/3 with the positive x-axis. Also the parallel line crossing the y-axis 2 units below the origin.",["Slope = tan 120° = −√3","Through (0,2): y = −√3x + 2","Parallel line has c = −2: y = −√3x − 2","√3x + y − 2 = 0 and √3x + y + 2 = 0"]],
+["The perpendicular from the origin to a line meets it at (−2,9). Find the line.",["Slope of OP = 9/(−2), so slope of the line = 2/9","y − 9 = 2/9 (x + 2)","9y − 81 = 2x + 4","2x − 9y + 85 = 0"]],
+["L = 124.942 at C = 20 and L = 125.134 at C = 110. L is linear in C. Express L in C.",["Slope = (125.134 − 124.942)/(110 − 20) = 0.192/90","L − 124.942 = (0.192/90)(C − 20)","L = (0.192/90)(C − 20) + 124.942 ≈ 0.00213C + 124.9"]],
+["Milk: 980 L at Rs 14 and 1220 L at Rs 16 per week. Linear relation. How many litres at Rs 17?",["Points (price, litres): (14, 980) and (16, 1220). Slope = 240/2 = 120","Litres − 980 = 120(price − 14)","At price 17: 980 + 120×3 = 1340","1340 litres"]],
+["P(a,b) is the mid-point of a line segment between the axes. Show the line is x/a + y/b = 2.",["Let ends be A(p,0) and B(0,q). Mid-point (p/2, q/2) = (a,b), so p = 2a, q = 2b","Line: x/(2a) + y/(2b) = 1","Multiply by 2: x/a + y/b = 2. Shown"]],
+["R(h,k) divides a segment between the axes in the ratio 1 : 2. Find the line.",["Ends A(α,0), B(0,β). h = (1·0 + 2α)/3, so α = 3h/2. k = (1·β + 2·0)/3, so β = 3k","x/(3h/2) + y/(3k) = 1","2x/(3h) + y/(3k) = 1","2kx + hy = 3hk"]],
+["Using the equation of a line, prove (3,0), (−2,−2), (8,2) are collinear.",["Line through (3,0) and (−2,−2): slope = (−2)/(−5) = 2/5","y = 2/5 (x − 3), i.e. 2x − 5y − 6 = 0","Check (8,2): 16 − 10 − 6 = 0 ✓","Third point lies on the line. Collinear"]]]],
+["Exercise 9.3",[
+["Reduce to slope-intercept form; find slope and y-intercept: (i) x + 7y = 0, (ii) 6x + 3y − 5 = 0, (iii) y = 0.",["(i) y = −x/7: m = −1/7, c = 0","(ii) y = −2x + 5/3: m = −2, c = 5/3","(iii) y = 0x + 0: m = 0, c = 0"]],
+["Reduce to intercept form; find the intercepts: (i) 3x + 2y − 12 = 0, (ii) 4x − 3y = 6, (iii) 3y + 2 = 0.",["(i) 3x + 2y = 12, so x/4 + y/6 = 1: intercepts 4 and 6","(ii) x/(3/2) + y/(−2) = 1: intercepts 3/2 and −2","(iii) y/(−2/3) = 1: no x-intercept, y-intercept −2/3"]],
+["Distance of (−1,1) from the line 12(x+6) = 5(y−2).",["Line: 12x + 72 = 5y − 10, so 12x − 5y + 82 = 0","d = |12(−1) − 5(1) + 82| / √(144+25) = 65/13","d = 5 units"]],
+["Points on the x-axis whose distance from x/3 + y/4 = 1 is 4 units.",["Line: 4x + 3y − 12 = 0. Point (a,0): |4a − 12|/5 = 4","4a − 12 = ±20, so a = 8 or a = −2","Points (8,0) and (−2,0)"]],
+["Distance between parallel lines: (i) 15x+8y−34=0 and 15x+8y+31=0; (ii) l(x+y)+p=0 and l(x+y)−r=0.",["(i) d = |−34 − 31|/√(225+64) = 65/17","(ii) lx + ly + p = 0 and lx + ly − r = 0: d = |p + r|/√(l²+l²)","(i) 65/17, (ii) |p + r|/(√2 |l|)"]],
+["Line parallel to 3x − 4y + 2 = 0 through (−2,3).",["Parallel line: 3x − 4y + k = 0","Put (−2,3): −6 − 12 + k = 0, so k = 18","3x − 4y + 18 = 0"]],
+["Line perpendicular to x − 7y + 5 = 0 with x-intercept 3.",["Slope of given line = 1/7, so required slope = −7","y = −7(x − 3)","7x + y − 21 = 0"]],
+["Angles between the lines √3x + y = 1 and x + √3y = 1.",["m₁ = −√3, m₂ = −1/√3","tan θ = |(m₂−m₁)/(1+m₁m₂)| = |(−1/√3 + √3)/(1+1)| = 1/√3","θ = 30°","Angles are 30° and 150°"]],
+["Line through (h,3) and (4,1) meets 7x − 9y − 19 = 0 at right angles. Find h.",["Slope of given line = 7/9. Slope through the points = (1−3)/(4−h) = −2/(4−h)","Product = −1: (−2/(4−h))·(7/9) = −1","14 = 9(4 − h), so 9h = 22","h = 22/9"]],
+["Prove the line through (x₁,y₁) parallel to Ax + By + C = 0 is A(x−x₁) + B(y−y₁) = 0.",["Slope of Ax + By + C = 0 is −A/B. Parallel line has the same slope","y − y₁ = −(A/B)(x − x₁)","B(y − y₁) = −A(x − x₁)","A(x − x₁) + B(y − y₁) = 0. Proved"]],
+["Two lines through (2,3) meet at 60°. Slope of one is 2. Find the other.",["tan 60° = √3 = |(m − 2)/(1 + 2m)|","m − 2 = √3(1+2m): m = −(8+5√3)/11","m − 2 = −√3(1+2m): m = (5√3 − 8)/11","Lines: y − 3 = m(x − 2) with these two values of m"]],
+["Equation of the right bisector of the segment joining (3,4) and (−1,2).",["Mid-point = (1,3). Slope of segment = 2/4 = 1/2","Perpendicular slope = −2","y − 3 = −2(x − 1)","2x + y − 5 = 0"]],
+["Foot of the perpendicular from (−1,3) to 3x − 4y − 16 = 0.",["Perpendicular slope = −4/3: y − 3 = −4/3 (x + 1), i.e. 4x + 3y = 5","Solve with 3x − 4y = 16: 16x + 12y = 20 and 9x − 12y = 48","Add: 25x = 68, x = 68/25. Then y = −49/25","Foot (68/25, −49/25)"]],
+["The perpendicular from the origin to y = mx + c meets it at (−1,2). Find m and c.",["Slope of OP = −2, so m = 1/2 (perpendicular)","(−1,2) lies on the line: 2 = −m + c","c = 2 + 1/2","m = 1/2, c = 5/2"]],
+["p, q are perpendiculars from the origin to x cosθ − y sinθ = k cos2θ and x secθ + y cosecθ = k. Prove p² + 4q² = k².",["p = |k cos2θ|/√(cos²θ+sin²θ) = |k cos2θ|","q = k/√(sec²θ+cosec²θ) = k/(1/(sinθcosθ)) = k sinθ cosθ = (k/2) sin2θ","p² + 4q² = k²cos²2θ + k²sin²2θ","= k². Proved"]],
+["Triangle A(2,3), B(4,−1), C(1,2). Find the equation and length of the altitude from A.",["Slope BC = (2+1)/(1−4) = −1, so altitude slope = 1","y − 3 = x − 2, so x − y + 1 = 0","BC: x + y − 3 = 0. Length = |2 + 3 − 3|/√2 = √2","Altitude: x − y + 1 = 0, length √2 units"]],
+["p is the perpendicular from the origin to the line with intercepts a and b. Show 1/p² = 1/a² + 1/b².",["Line: x/a + y/b = 1, i.e. bx + ay − ab = 0","p = |ab|/√(a²+b²), so p² = a²b²/(a²+b²)","1/p² = (a²+b²)/(a²b²) = 1/b² + 1/a². Shown"]]]],
+["Miscellaneous Exercise",[
+["For which k is (k−3)x − (4−k²)y + k² − 7k + 6 = 0 (a) parallel to x-axis, (b) parallel to y-axis, (c) through the origin?",["(a) Coefficient of x must vanish: k − 3 = 0","(b) Coefficient of y must vanish: 4 − k² = 0","(c) Constant term zero: k² − 7k + 6 = 0","(a) k = 3, (b) k = ±2, (c) k = 1 or 6"]],
+["Lines whose intercepts have sum 1 and product −6.",["a + b = 1, ab = −6: a, b are roots of t² − t − 6 = 0, so t = 3, −2","a = 3, b = −2: x/3 − y/2 = 1","a = −2, b = 3: −x/2 + y/3 = 1","2x − 3y − 6 = 0 and 3x − 2y + 6 = 0"]],
+["Points on the y-axis whose distance from x/3 + y/4 = 1 is 4 units.",["Line: 4x + 3y − 12 = 0. Point (0,y): |3y − 12|/5 = 4","3y − 12 = ±20, so y = 32/3 or −8/3","Points (0, 32/3) and (0, −8/3)"]],
+["Perpendicular distance from the origin to the line joining (cosθ, sinθ) and (cosφ, sinφ).",["Both points lie on the unit circle, so the line is a chord","Foot of perpendicular from O is the chord mid-point ((cosθ+cosφ)/2, (sinθ+sinφ)/2)","Distance = ½√(2 + 2cos(θ−φ)) = |cos((θ−φ)/2)|"]],
+["Line parallel to the y-axis through the intersection of x − 7y + 5 = 0 and 3x + y = 0.",["From 3x + y = 0: y = −3x. Put in the first: x + 21x + 5 = 0","x = −5/22","Parallel to y-axis: x = −5/22, i.e. 22x + 5 = 0"]],
+["Line perpendicular to x/4 + y/6 = 1 through the point where it meets the y-axis.",["Line is 3x + 2y = 12. It meets the y-axis at (0,6). Its slope is −3/2","Perpendicular slope = 2/3","y − 6 = (2/3)x","2x − 3y + 18 = 0"]],
+["Area of the triangle formed by y − x = 0, x + y = 0, x − k = 0.",["Vertices: (0,0), (k,k), (k,−k)","Base on x = k has length 2|k|; height from the origin = |k|","Area = ½ · 2|k| · |k| = k² square units"]],
+["Find p so that 3x + y − 2 = 0, px + 2y − 3 = 0, 2x − y − 3 = 0 are concurrent.",["Add first and third: 5x = 5, so x = 1, y = −1","Put (1,−1) in px + 2y − 3 = 0: p − 2 − 3 = 0","p = 5"]],
+["Lines y = m₁x + c₁, y = m₂x + c₂, y = m₃x + c₃ are concurrent. Show m₁(c₂−c₃) + m₂(c₃−c₁) + m₃(c₁−c₂) = 0.",["Intersection of first two: x = (c₂−c₁)/(m₁−m₂), y = (m₁c₂−m₂c₁)/(m₁−m₂)","This point lies on the third line: y = m₃x + c₃","m₁c₂ − m₂c₁ = m₃(c₂−c₁) + c₃(m₁−m₂)","Rearranging: m₁(c₂−c₃) + m₂(c₃−c₁) + m₃(c₁−c₂) = 0. Shown"]],
+["Lines through (3,2) making 45° with x − 2y = 3.",["Given slope = 1/2. tan 45° = 1 = |(m − ½)/(1 + m/2)|","m − ½ = 1 + m/2 gives m = 3. m − ½ = −1 − m/2 gives m = −1/3","y − 2 = 3(x − 3) and y − 2 = −⅓(x − 3)","3x − y − 7 = 0 and x + 3y − 9 = 0"]],
+["Line through the intersection of 4x+7y−3=0 and 2x−3y+1=0 having equal intercepts.",["Solve: from 2x − 3y + 1 = 0 doubled, 4x − 6y + 2 = 0. Subtract: 13y = 5, y = 5/13, x = 1/13","Equal intercepts: x + y = a. Put the point: a = 6/13","13x + 13y − 6 = 0"]],
+["Show the line through the origin making angle θ with y = mx + c is y/x = (m ± tanθ)/(1 ∓ m tanθ).",["Let the line be y = Mx. Angle θ with slope m: tan θ = |(M−m)/(1+mM)|","So (M − m)/(1 + mM) = ± tan θ","M − m = ± tanθ ± mM tanθ, so M(1 ∓ m tanθ) = m ± tanθ","y/x = M = (m ± tanθ)/(1 ∓ m tanθ). Shown"]],
+["In what ratio does x + y = 4 divide the line joining (−1,1) and (5,7)?",["Let ratio k : 1. Point = ((5k−1)/(k+1), (7k+1)/(k+1))","Put in x + y = 4: (12k)/(k+1) = 4","12k = 4k + 4, so k = 1/2","Ratio 1 : 2"]],
+["Distance of 4x + 7y + 5 = 0 from (1,2) along the line 2x − y = 0.",["Line through (1,2) with slope 2: y = 2x. It is the line 2x − y = 0 itself","Intersect: 4x + 14x + 5 = 0, so x = −5/18, y = −5/9","Distance = √((23/18)² + (23/9)²) = (23/18)√5","23√5/18 units"]],
+["Direction of a line through (−1,2) meeting x + y = 4 at distance 3 from the point.",["Point at distance 3 at angle α: (−1 + 3cosα, 2 + 3sinα)","On x + y = 4: 1 + 3(cosα + sinα) = 4, so cosα + sinα = 1","α = 0° or α = 90°","Line parallel to x-axis (y = 2) or to y-axis (x = −1)"]],
+["Hypotenuse ends (1,3) and (−4,1). Find the legs parallel to the axes.",["The right-angle vertex has x of one end and y of the other","Vertex (1,1): legs x = 1 and y = 1","Vertex (−4,3): legs x = −4 and y = 3","Legs: x = 1, y = 1 or x = −4, y = 3"]],
+["Image of (3,8) in the mirror x + 3y = 7.",["Line x + 3y − 7 = 0. Value at (3,8) = 3 + 24 − 7 = 20, A² + B² = 10","Image = (3 − 2·1·20/10, 8 − 2·3·20/10)","= (3 − 4, 8 − 12)","(−1, −4)"]],
+["y = 3x + 1 and 2y = x + 3 are equally inclined to y = mx + 4. Find m.",["Slopes 3 and 1/2: (m − 3)/(1 + 3m) = (½ − m)/(1 + m/2)","(m − 3)(1 + m/2) = (½ − m)(1 + 3m)","Expand: 7m² − 2m − 7 = 0","m = (1 ± 5√2)/7"]],
+["Sum of perpendicular distances of P(x,y) from x + y − 5 = 0 and 3x − 2y + 7 = 0 is always 10. Show P lies on a line.",["|x+y−5|/√2 + |3x−2y+7|/√13 = 10","In each region of the plane the two absolute values drop their modulus with fixed signs","Each case gives (±(x+y−5))/√2 + (±(3x−2y+7))/√13 = 10, linear in x and y","So P moves on a line (segments of straight lines). Shown"]],
+["Line equidistant from 9x + 6y − 7 = 0 and 3x + 2y + 6 = 0.",["Write second as 9x + 6y + 18 = 0 (multiply by 3)","Equidistant line has the average constant: (−7 + 18)/2 = 11/2","9x + 6y + 11/2 = 0","18x + 12y + 11 = 0"]],
+["A ray from (1,2) reflects on the x-axis at A and passes through (5,3). Find A.",["Reflect (5,3) in the x-axis: (5,−3). Ray from (1,2) through A goes straight to (5,−3)","Slope = −5/4: y − 2 = −5/4 (x − 1)","At y = 0: x − 1 = 8/5","A = (13/5, 0)"]],
+["Prove the product of perpendiculars from (±√(a²−b²), 0) to (x/a)cosθ + (y/b)sinθ = 1 is b².",["Let s = √(a²−b²), D = cos²θ/a² + sin²θ/b². Numerators multiply: (s cosθ/a − 1)(−s cosθ/a − 1) = 1 − (a²−b²)cos²θ/a²","= sin²θ + b²cos²θ/a² = (a²sin²θ + b²cos²θ)/a²","D = (b²cos²θ + a²sin²θ)/(a²b²). Product = numerator/D","= b². Proved"]],
+["Paths 2x − 3y + 4 = 0 and 3x + 4y − 5 = 0 cross. Find the path to 6x − 7y + 8 = 0 in least time.",["Crossing point: 17x + 1 = 0, so (−1/17, 22/17)","Least time means the shortest path: perpendicular to 6x − 7y + 8 = 0. Slope = −7/6","y − 22/17 = −7/6 (x + 1/17)","119x + 102y − 125 = 0"]]]]];
+let s=-1,i=0,k=0,SS=[["Concepts"],...T.map(t=>t[0])];
+const nav=document.getElementById("nav"),m=document.getElementById("m");
+SS.forEach((n,j)=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>{s=j-1;i=0;k=0;draw()};nav.append(b)});
+function draw(){[...nav.children].forEach((b,j)=>b.classList.toggle("on",j==s+1));
+const f=document.getElementById("info");
+if(s<0){m.innerHTML='<div class="g">'+C.map(c=>`<div class="c"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join("")+"</div>";f.textContent="Key concepts";return}
+const L=T[s][1],q=L[i];f.textContent=`${T[s][0]} · Q${i+1} of ${L.length}`;
+m.innerHTML=`<div class="q"><small>Question ${i+1}</small>${q[0]}</div><div id="work" tabindex="0"><div id="hint">Your turn: solve it on the board first. Tap here to reveal the next step.</div></div>`;
+const w=document.getElementById("work");w.onclick=reveal;
+for(let j=0;j<k;j++)add(j)}
+function add(j){const q=T[s][1][i][1],d=document.createElement("div");d.className="st"+(j==q.length-1?" ans":"");d.textContent=(j==q.length-1?"Answer: ":"Step "+(j+1)+": ")+q[j];const w=document.getElementById("work");w.append(d);document.getElementById("hint")?.remove()}
+function reveal(){if(s<0)return;const n=T[s][1][i][1].length;if(k<n){add(k);k++}}
+function go(d){if(s<0)return;const n=T[s][1].length;i=Math.min(n-1,Math.max(0,i+d));k=0;draw()}
+pv.onclick=()=>go(-1);nx.onclick=()=>go(1);rs.onclick=()=>{k=0;draw()};
+addEventListener("keydown",e=>{if(e.key==" "||e.key=="Enter"){if(document.activeElement.tagName!="BUTTON"){e.preventDefault();reveal()}}if(e.key=="ArrowRight")go(1);if(e.key=="ArrowLeft")go(-1)});
+draw();
+</script></body></html>

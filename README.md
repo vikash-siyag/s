@@ -1,12 +1,13 @@
 # Smartboard Classroom
 
 A free, 100% static smartboard site for GitHub Pages: lessons organised Class → Subject → Chapter → Lesson, with a drawing layer on top of every lesson.
-**Status: Phase 1** (navigation, full-screen/focus mode, pen, highlighter, erasers, undo/redo). Phases 2–3 are next.
+**Status: Phase 2** done: navigation, full-screen/focus, pen, highlighter, erasers, shapes (+ hold-to-snap), text, sticky notes, images, multi-page whiteboard, backgrounds, PNG/PDF/JSON export, annotations saved per lesson. Phase 3 (maths tools, quiz, notes, search, themes, PWA, Markdown/PDF viewers) is next.
 
 ## Run locally
 ```
 npm run dev        # builds the index and serves http://localhost:8080
 npm test           # unit tests (Node 20+, no installs needed)
+python3 tests/e2e_phase1.py && python3 tests/e2e_phase2.py   # browser tests (pip install playwright; dev server running)
 ```
 
 ## Add a lesson in 3 steps
@@ -27,3 +28,11 @@ Repo → Settings → Pages → Source: **GitHub Actions**. Push to `main`; `.gi
 - Pen beats touch (palm rejection for 10 s after the last pen event); contacts larger than 40 px are ignored; two fingers never draw.
 - Drawing is vector data in a 1920-unit logical space, so it is resolution independent.
 - Two sample decks load Google Fonts online; offline they fall back to system fonts.
+
+## Whiteboard guide (Phase 2)
+- **Shapes:** ▭ button → pick line / arrow / rectangle / circle / triangle, then drag. With the **pen**, draw a rough circle, rectangle, triangle or straight line and **hold still ~0.6 s**: it snaps to a clean shape.
+- **Text / sticky note:** tap 🔤 or 🗒️, tap the board, type (Hindi or English), tap elsewhere to finish. Remove with the ⌫ eraser.
+- **Images:** 🖼️ button, or paste an image (Ctrl+V). **Line style** button cycles solid / dashed / dotted.
+- **Pages:** 📄 button. Page 1 is drawn over the lesson; new pages are blank whiteboards. Add, copy, reorder, delete (all undoable). ⋯ menu sets the background: lesson, white, black, chalkboard, graph, lined, dots.
+- **Saved automatically** in this browser (IndexedDB) per lesson. Use ⋯ → JSON backup to move them to another computer.
+- **Export:** PNG (this page), PDF (all pages, "share to students"), JSON. Exports contain your writing on the page background. The lesson underneath is in a sandboxed frame and cannot be captured, so use a white or graph page for handouts.

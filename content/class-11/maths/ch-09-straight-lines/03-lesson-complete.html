@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Straight Lines: Smartboard Lesson</title>
+<meta name="claude:search" content="Class 11 maths smartboard lesson on straight lines and slope. Tap to reveal concepts and solutions line by line, with diagrams and a space to write your own working. Chalkboard look. Covers slope, equations of a line, distance of a point from a line, Examples 1 to 16, Exercises 9.1, 9.2, 9.3 and the Miscellaneous Exercise.">
+<style>
+:root{--bg:#f3f7f4;--panel:#fff;--ink:#14261f;--line:#c5d6cc;--blue:#0668b3;--hot:#c2410c;--mark:#ffe266;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10271f;--panel:#17352a;--ink:#f1f6ee;--line:#3b6050;--blue:#7fd0ff;--hot:#ffb066;--mark:#6d5c00;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10271f;--panel:#17352a;--ink:#f1f6ee;--line:#3b6050;--blue:#7fd0ff;--hot:#ffb066;--mark:#6d5c00;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:clamp(17px,1.5vw,26px)/1.6 system-ui,sans-serif}
+nav,main,.bar{display:flex;gap:10px;padding:10px;flex-wrap:wrap}\nnav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}\nnav button{flex:1 1 150px;min-height:48px}#pick{max-width:100%;min-width:min(280px,100%)}
+button,select{font:inherit;padding:8px 18px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+button.on{background:var(--blue);color:var(--bg)}
+section{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:14px;flex:1 1 340px;min-width:0}
+h2{margin:0 0 8px;font-size:1.25em}
+svg{width:100%;max-height:70vh}
+canvas{width:100%;height:260px;border:2px dashed var(--line);border-radius:10px;touch-action:none;display:block}
+.ln{padding:6px 10px;margin:6px 0;border-left:5px solid var(--line);animation:in 1s;overflow-x:auto}
+.ln:last-child{border-color:var(--hot)}
+@keyframes in{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0)}}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.35}
+.fr>span:first-child{border-bottom:2px solid;padding:0 6px}
+.rt{border-top:2px solid;padding:0 3px}
+mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 6px}
+.new{animation:glow 1s 3}@keyframes glow{50%{opacity:.2}}
+</style></head><body>
+<nav id="tabs"></nav>
+<main><section><h2 id="title"></h2><p id="q"></p><svg id="fig"></svg></section>
+<section><div id="work"><b>Try it yourself</b> <button id="clr">Erase</button><canvas id="pad"></canvas></div>
+<div id="sol"></div>
+<div class="bar"><button id="more" class="on">Show next line</button><button id="hide">Hide all</button></div></section></main>
+<div class="bar"><button id="prev">Previous</button><select id="pick" aria-label="Choose page"></select><button id="next">Next</button></div>
+<script>
+const $=id=>document.getElementById(id);
+function fmt(t){let o;do{o=t;t=t.replace(/\[\[([^\[\]|]*)\|([^\[\]|]*)\]\]/g,'<span class="fr"><span>$1</span><span>$2</span></span>')}while(o!==t);return t.replace(/√\{([^}]*)\}/g,'√<span class="rt">$1</span>').replace(/\*(.+?)\*/g,'<mark>$1</mark>')}
+// figure items: P point, S segment, L long line, G shaded shape, A angle, T text. First value = line number at which it appears.
+const P=(s,x,y,t)=>['P',s,x,y,t],S=(s,a,b,c,d,t,h)=>['S',s,a,b,c,d,t,h],L=(s,a,b,c,d,t)=>['L',s,a,b,c,d,t],G=(s,...p)=>['G',s,p],A=(s,x,y,a,b,t)=>['A',s,x,y,a,b,t],T=(s,x,y,t)=>['T',s,x,y,t];
+const D=[[],[],[],[],[],[]];
+const add=(k,title,q,fig,lines)=>D[k].push({title,q,fig,lines});
+const tri=[P(0,1,1,'P(x₁,y₁)'),P(0,7,5,'Q(x₂,y₂)')];
+
+add(0,'Distance between two points','How far is Q from P?',[...tri,S(0,1,1,7,5,'PQ'),S(1,1,1,7,1,'x₂ − x₁',1),S(2,7,1,7,5,'y₂ − y₁',1),P(1,7,1,'M')],
+['Go across from P to M. This length is *x₂ − x₁*','Go up from M to Q. This length is *y₂ − y₁*','Triangle PMQ is right angled at M, so PQ² = PM² + MQ²','*PQ = √{(x₂ − x₁)² + (y₂ − y₁)²}*']);
+add(0,'Section formula and mid-point','Point R divides PQ in the ratio m : n.',[...tri,S(0,1,1,7,5),P(1,5,11/3,'R'),S(1,1,1,5,11/3,'m',1),S(2,5,11/3,7,5,'n')],
+['R lies on PQ with PR = m parts','and RQ = n parts','R = ( [[mx₂ + nx₁|m + n]] , [[my₂ + ny₁|m + n]] )','If m = n, R is the mid-point: ( [[x₁ + x₂|2]] , [[y₁ + y₂|2]] )']);
+add(0,'Area of a triangle','Area with all three vertices known.',[G(0,[1,1],[7,2],[4,6]),P(0,1,1,'(x₁,y₁)'),P(0,7,2,'(x₂,y₂)'),P(0,4,6,'(x₃,y₃)')],
+['Take the vertices in order','Area = [[1|2]] | x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂) |','If the area is *0*, the three points are collinear']);
+add(0,'Inclination of a line','Which angle do we measure?',[L(0,1,0,5,4,'l'),A(1,1,0,0,45,'θ'),A(3,1,0,45,180,'180°−θ')],
+['Start at the *positive x-axis*','Turn anticlockwise up to the line. This angle θ is the inclination','0° ≤ θ ≤ 180°. Horizontal line: 0°. Vertical line: 90°','The other angle is 180° − θ. It is not the inclination']);
+add(0,'Slope m = tan θ','Where is m in the picture?',[L(0,1,1,7,5,'l'),P(0,1,1,'P(x₁,y₁)'),P(0,7,5,'Q(x₂,y₂)'),S(1,1,1,7,1,'run = x₂ − x₁',1),S(2,7,1,7,5,'rise = y₂ − y₁',1),A(3,1,1,0,34,'θ'),P(1,7,1,'M')],
+['Move across from P: this is the *run*','Move up to Q: this is the *rise*','Angle MPQ equals the inclination θ','tan θ = [[MQ|PM]]','*m = tan θ = [[y₂ − y₁|x₂ − x₁]]*','If x₁ = x₂ the line is vertical and the slope is not defined']);
+add(0,'Obtuse inclination','The line falls from left to right.',[L(0,1,6,7,2,'l'),P(0,7,2,'P(x₁,y₁)'),P(0,1,6,'Q(x₂,y₂)'),S(1,7,2,1,2,'MP',1),S(1,1,2,1,6,'MQ',1),A(2,7,2,146,180,'180°−θ')],
+['Draw the right triangle PMQ again','The angle inside the triangle is 180° − θ','m = tan θ = − tan(180° − θ) = − [[MQ|MP]]','= − [[y₂ − y₁|x₁ − x₂]] = *[[y₂ − y₁|x₂ − x₁]]*','Same formula. Here the slope is *negative*']);
+add(0,'Parallel lines','When do two lines never meet?',[L(0,1,1,5,5,'l₁'),L(0,4,1,8,5,'l₂'),A(1,1,1,0,45,'α'),A(1,4,1,0,45,'β')],
+['Parallel lines make the same angle: α = β','So tan α = tan β','*m₁ = m₂*']);
+add(0,'Perpendicular lines','Lines meeting at 90°.',[L(0,1,1,6,6,'l₁'),L(0,2,6,7,1,'l₂'),A(1,1,1,0,45,'α'),A(2,7,1,0,135,'β'),T(1,4.6,4,'90°')],
+['l₁ has inclination α, and the lines meet at 90°','So β = α + 90°','tan β = tan(α + 90°) = − cot α = − [[1|tan α]]','m₂ = − [[1|m₁]]','*m₁ × m₂ = −1*']);
+add(0,'Angle between two lines','Find θ using only the slopes.',[L(0,1,1,7,4,'L₁'),L(0,3,0,6,6,'L₂'),A(1,1,1,0,27,'α₁'),A(1,3,0,0,63,'α₂'),A(2,5,3,27,63,'θ')],
+['Let m₁ = tan α₁ and m₂ = tan α₂','Exterior angle of the triangle: α₂ = α₁ + θ, so θ = α₂ − α₁','tan θ = [[tan α₂ − tan α₁|1 + tan α₁ tan α₂]]','Acute angle: *tan θ = | [[m₂ − m₁|1 + m₁m₂]] |*','The other angle is 180° − θ']);
+
+add(1,'Example 1','Find the slope: (a) through (3,−2), (−1,4); (b) through (3,−2), (7,−2); (c) through (3,−2), (3,4); (d) inclination 60°.',[P(0,3,-2,'(3,−2)'),L(1,3,-2,-1,4,'a'),L(2,3,-2,7,-2,'b'),L(3,3,-2,3,4,'c'),L(4,3,-2,5,1.46,'d: 60°')],
+['(a) m = [[4 − (−2)|−1 − 3]] = [[6|−4]] = *− [[3|2]]*','(b) m = [[−2 − (−2)|7 − 3]] = [[0|4]] = *0*','(c) m = [[4 − (−2)|3 − 3]] = [[6|0]], *not defined*','(d) m = tan 60° = *√{3}*']);
+add(1,'Example 2','The angle between two lines is 45° and one slope is ½. Find the other slope.',[L(0,0,0,6,3,'m = ½'),L(3,2,1,4,7,'m = 3'),L(4,2,1,8,-1,'m = −⅓'),A(3,2,1,27,72,'45°')],
+['tan 45° = | [[m − ½|1 + ½m]] | = 1','So [[2m − 1|2 + m]] = 1 or −1','2m − 1 = 2 + m gives *m = 3*','2m − 1 = −2 − m gives *m = − [[1|3]]*']);
+add(1,'Example 3','The line through (−2,6), (4,8) is perpendicular to the line through (8,12), (x,24). Find x.',[L(0,-2,6,4,8,'first'),P(0,8,12,'(8,12)'),L(3,8,12,4,24,'second'),P(3,4,24,'(4,24)')],
+['m₁ = [[8 − 6|4 − (−2)]] = [[1|3]]','m₂ = [[24 − 12|x − 8]] = [[12|x − 8]]','Perpendicular: [[1|3]] × [[12|x − 8]] = −1','4 = 8 − x, so *x = 4*']);
+
+add(2,'Question 1','Draw the quadrilateral (−4,5), (0,7), (5,−5), (−4,−2) and find its area.',[G(0,[-4,5],[0,7],[5,-5],[-4,-2]),P(0,-4,5,'A'),P(0,0,7,'B'),P(0,5,-5,'C'),P(0,-4,-2,'D'),S(1,-4,5,5,-5,'AC',1)],
+['Join AC to make two triangles','ar(ABC) = [[1|2]] |−4(12) + 0 + 5(−2)| = *29*','ar(ACD) = [[1|2]] |−4(−3) + 5(−7) − 4(10)| = *[[63|2]]*','Area = 29 + [[63|2]] = *[[121|2]] square units*']);
+add(2,'Question 2','An equilateral triangle of side 2a has its base on the y-axis, with the mid-point of the base at the origin. Find the vertices.',[P(1,0,3,'(0,a)'),P(1,0,-3,'(0,−a)'),S(1,0,-3,0,3,'2a',1),S(2,0,0,5.2,0,'√3 a',1),P(3,5.2,0,'(√3a,0)'),S(3,0,3,5.2,0,'2a'),S(3,0,-3,5.2,0,'2a')],
+['Half the base is a, so two vertices are *(0, a)* and *(0, −a)*','The third vertex is on the x-axis at height h from the base','h = √{(2a)² − a²} = √{3} a','Third vertex: *(√{3}a, 0)* or *(−√{3}a, 0)*']);
+add(2,'Question 3','Find PQ when (i) PQ is parallel to the y-axis, (ii) parallel to the x-axis.',[S(0,2,1,2,6,'(i)',1),P(0,2,1,'P'),P(0,2,6,'Q'),S(2,4,2,9,2,'(ii)',1),P(2,4,2,'P'),P(2,9,2,'Q')],
+['(i) Both points have the same x: x₁ = x₂','PQ = *|y₂ − y₁|*','(ii) Both points have the same y: y₁ = y₂','PQ = *|x₂ − x₁|*']);
+add(2,'Question 4','Find a point on the x-axis equidistant from (7,6) and (3,4).',[P(0,7,6,'A(7,6)'),P(0,3,4,'B(3,4)'),P(1,7.5,0,'P(x,0)'),S(2,7.5,0,7,6,'PA',1),S(2,7.5,0,3,4,'PB',1)],
+['Let the point be P(x, 0)','PA = PB','(x − 7)² + 36 = (x − 3)² + 16','−14x + 85 = −6x + 25','Point = *( [[15|2]] , 0 )*']);
+add(2,'Question 5','Find the slope of the line through the origin and the mid-point of P(0,−4) and B(8,0).',[S(0,0,-4,8,0,'PB'),P(0,0,-4,'P'),P(0,8,0,'B'),P(1,4,-2,'M(4,−2)'),L(2,0,0,4,-2,'OM')],
+['M = ( [[0 + 8|2]] , [[−4 + 0|2]] ) = (4, −2)','Join O to M','m = [[−2 − 0|4 − 0]] = *− [[1|2]]*']);
+add(2,'Question 6','Without Pythagoras, show that (4,4), (3,5), (−1,−1) form a right triangle.',[G(0,[4,4],[3,5],[-1,-1]),P(0,4,4,'A(4,4)'),P(0,3,5,'B(3,5)'),P(0,-1,-1,'C(−1,−1)'),S(1,4,4,3,5,'',1),S(2,4,4,-1,-1,'',1)],
+['Slope of AB = [[5 − 4|3 − 4]] = −1','Slope of AC = [[−1 − 4|−1 − 4]] = 1','Product = −1 × 1 = −1','So AB ⟂ AC: *right angle at A*']);
+add(2,'Question 7','A line makes 30° with the positive y-axis, measured anticlockwise. Find its slope.',[L(0,0,0,-3,5.196,'line'),A(1,0,0,90,120,'30°'),A(2,0,0,0,120,'120°')],
+['Turn 30° anticlockwise from the positive y-axis','Inclination from the x-axis = 90° + 30° = 120°','m = tan 120° = *−√{3}*']);
+add(2,'Question 8','Without the distance formula, show that (−2,−1), (4,0), (3,3), (−3,2) form a parallelogram.',[G(0,[-2,-1],[4,0],[3,3],[-3,2]),P(0,-2,-1,'A'),P(0,4,0,'B'),P(0,3,3,'C'),P(0,-3,2,'D'),S(1,-2,-1,4,0,'',1),S(1,-3,2,3,3,'',1),S(2,4,0,3,3,'',1),S(2,-2,-1,-3,2,'',1)],
+['Slope AB = [[1|6]] and slope DC = [[1|6]], so AB ∥ DC','Slope BC = −3 and slope AD = −3, so BC ∥ AD','Both pairs of opposite sides are parallel: *ABCD is a parallelogram*']);
+add(2,'Question 9','Find the angle between the x-axis and the line joining (3,−1) and (4,−2).',[L(0,3,-1,4,-2,'line'),P(0,3,-1,'(3,−1)'),P(0,4,-2,'(4,−2)'),A(2,2,0,0,135,'135°')],
+['m = [[−2 − (−1)|4 − 3]] = −1','tan θ = −1, so θ = *135°* (the acute angle is 45°)']);
+add(2,'Question 10','One slope is double another. The tangent of the angle between the lines is ⅓. Find the slopes.',[L(0,0,0,6,3,'m = ½'),L(0,0,0,5,5,'m = 1'),A(1,0,0,27,45,'θ')],
+['Let the slopes be m and 2m','| [[2m − m|1 + 2m²]] | = [[1|3]]','2m² − 3|m| + 1 = 0','|m| = 1 or [[1|2]]','Slopes: *(1, 2), (−1, −2), ( [[1|2]] , 1), (− [[1|2]] , −1)*']);
+add(2,'Question 11','A line of slope m passes through (x₁,y₁) and (h,k). Show that k − y₁ = m(h − x₁).',[L(0,1,1,7,5,'slope m'),P(0,1,1,'(x₁,y₁)'),P(0,7,5,'(h,k)'),S(1,1,1,7,1,'h − x₁',1),S(1,7,1,7,5,'k − y₁',1)],
+['Rise = k − y₁ and run = h − x₁','m = [[k − y₁|h − x₁]]','Cross multiply: *k − y₁ = m(h − x₁)*']);
+
+add(0,'Point-slope form','Line with slope m through a fixed point.',[L(0,1,1,7,5,'slope m'),P(0,1,1,'(x₀,y₀)'),P(1,7,5,'(x,y)'),S(2,1,1,7,1,'x − x₀',1),S(2,7,1,7,5,'y − y₀',1)],
+['Take any point (x, y) on the line','Run = x − x₀ and rise = y − y₀','m = [[y − y₀|x − x₀]]','*y − y₀ = m(x − x₀)*']);
+add(0,'Two-point form','Line through two known points.',[L(0,1,1,7,5,'l'),P(0,1,1,'(x₁,y₁)'),P(0,7,5,'(x₂,y₂)'),P(1,4,3,'(x,y)')],
+['(x, y) lies on the same line, so both slopes are equal','[[y − y₁|x − x₁]] = [[y₂ − y₁|x₂ − x₁]]','*y − y₁ = [[y₂ − y₁|x₂ − x₁]] (x − x₁)*']);
+add(0,'Slope-intercept form','The line cuts the y-axis at height c.',[L(0,-2,1,4,4,'slope m'),P(1,0,2,'(0,c)'),S(1,0,0,0,2,'c',1)],
+['The line passes through (0, c)','y − c = m(x − 0)','*y = mx + c*','With x-intercept d instead: *y = m(x − d)*']);
+add(0,'Intercept form','The line cuts both axes.',[L(0,0,4,6,0,'l'),P(1,6,0,'(a,0)'),P(1,0,4,'(0,b)'),S(2,0,0,6,0,'a',1),S(2,0,0,0,4,'b',1)],
+['The line passes through (a, 0) and (0, b)','a is the x-intercept and b is the y-intercept','*[[x|a]] + [[y|b]] = 1*']);
+
+add(1,'Example 4','Find the lines through (−2,3) parallel to the axes.',[P(0,-2,3,'(−2,3)'),L(1,-5,3,3,3,'y = 3'),L(2,-2,-1,-2,5,'x = −2')],
+['Parallel to x-axis: y stays 3, so *y = 3*','Parallel to y-axis: x stays −2, so *x = −2*']);
+add(1,'Example 5','Line through (−2,3) with slope −4.',[L(0,-2,3,0,-5,'m = −4'),P(0,-2,3,'(−2,3)')],
+['y − 3 = −4(x + 2)','*4x + y + 5 = 0*']);
+add(1,'Example 6','Line through (1,−1) and (3,5).',[L(0,1,-1,3,5,'l'),P(0,1,-1,'(1,−1)'),P(0,3,5,'(3,5)')],
+['y − (−1) = [[5 − (−1)|3 − 1]] (x − 1)','y + 1 = 3(x − 1)','*−3x + y + 4 = 0*']);
+add(1,'Example 7','tan θ = ½. Find the line with (i) y-intercept −3/2, (ii) x-intercept 4.',[L(1,0,-1.5,6,1.5,'(i)'),P(1,0,-1.5,'−3/2'),L(3,4,0,8,2,'(ii)'),P(3,4,0,'4')],
+['(i) y = [[1|2]] x − [[3|2]]','*2y − x + 3 = 0*','(ii) y = [[1|2]] (x − 4)','*2y − x + 4 = 0*']);
+add(1,'Example 8','Intercepts −3 on the x-axis and 2 on the y-axis.',[L(0,-3,0,0,2,'l'),P(0,-3,0,'(−3,0)'),P(0,0,2,'(0,2)')],
+['[[x|−3]] + [[y|2]] = 1','*2x − 3y + 6 = 0*']);
+
+const Q=(no,q,fig,lines)=>add(3,'Question '+no,q,fig,lines);
+Q(1,'Write the equations of the x-axis and y-axis.',[S(1,-5,0,5,0,'y = 0',1),S(2,0,-5,0,5,'x = 0',1)],['On the x-axis every point has y = 0: *y = 0*','On the y-axis every point has x = 0: *x = 0*']);
+Q(2,'Through (−4,3) with slope ½.',[L(0,-4,3,2,6,'m = ½'),P(0,-4,3,'(−4,3)')],['y − 3 = [[1|2]] (x + 4)','*x − 2y + 10 = 0*']);
+Q(3,'Through (0,0) with slope m.',[L(0,0,0,5,3,'slope m'),P(0,0,0,'')],['y − 0 = m(x − 0)','*y = mx*']);
+Q(4,'Through (2, 2√3), inclined at 75°.',[L(0,2,3.46,3,7.2,'l'),P(0,2,3.46,'(2,2√3)'),A(1,1.07,0,0,75,'75°')],['m = tan 75° = 2 + √{3}','y − 2√{3} = (2 + √{3})(x − 2)','*(2 + √{3})x − y − 4 = 0*']);
+Q(5,'Meets the x-axis 3 units left of the origin, slope −2.',[L(0,-3,0,0,-6,'m = −2'),P(0,-3,0,'(−3,0)')],['The point is (−3, 0)','y = −2(x + 3)','*2x + y + 6 = 0*']);
+Q(6,'Meets the y-axis 2 units above the origin, at 30° to the x-axis.',[L(0,-3.46,0,3.46,4,'l'),P(0,0,2,'(0,2)'),A(1,-3.46,0,0,30,'30°')],['m = tan 30° = [[1|√{3}]] and c = 2','y = [[x|√{3}]] + 2','*x − √{3}y + 2√{3} = 0*']);
+Q(7,'Through (−1,1) and (2,−4).',[L(0,-1,1,2,-4,'l'),P(0,-1,1,'(−1,1)'),P(0,2,-4,'(2,−4)')],['m = [[−4 − 1|2 + 1]] = − [[5|3]]','y − 1 = − [[5|3]] (x + 1)','*5x + 3y + 2 = 0*']);
+Q(8,'P(2,1), Q(−2,3), R(4,5). Find the median through R.',[G(0,[2,1],[-2,3],[4,5]),P(0,2,1,'P'),P(0,-2,3,'Q'),P(0,4,5,'R'),P(1,0,2,'M'),S(2,4,5,0,2,'median',1)],['M, mid-point of PQ = (0, 2)','Slope of RM = [[5 − 2|4 − 0]] = [[3|4]]','*3x − 4y + 8 = 0*']);
+Q(9,'Through (−3,5), perpendicular to the line through (2,5) and (−3,6).',[L(0,2,5,-3,6,'given'),P(0,-3,5,'(−3,5)'),L(2,-3,5,-2,10,'required')],['Given slope = − [[1|5]]','Perpendicular slope = 5','y − 5 = 5(x + 3)','*5x − y + 20 = 0*']);
+Q(10,'A line perpendicular to the join of (1,0), (2,3) divides it in ratio 1 : n. Find it.',[S(0,1,0,2,3),P(0,1,0,'A(1,0)'),P(0,2,3,'B(2,3)'),P(1,1.33,1,'C'),L(3,1.33,1,4.33,0,'required')],['C = ( [[n + 2|n + 1]] , [[3|n + 1]] )','Slope of AB = 3','Required slope = − [[1|3]]','*(n + 1)x + 3(n + 1)y = n + 11*']);
+Q(11,'Equal intercepts, passing through (2,3).',[L(0,0,5,5,0,'l'),P(0,2,3,'(2,3)')],['[[x|a]] + [[y|a]] = 1, so x + y = a','2 + 3 = a = 5','*x + y = 5*']);
+Q(12,'Through (2,2), intercepts adding to 9.',[P(0,2,2,'(2,2)'),L(3,0,6,3,0,'first'),L(4,0,3,6,0,'second')],['a + b = 9 and [[2|a]] + [[2|b]] = 1','So ab = 2(a + b) = 18','a = 3, b = 6 or a = 6, b = 3','*2x + y − 6 = 0*','*x + 2y − 6 = 0*']);
+Q(13,'Through (0,2) at angle 2π/3. Also the parallel line with y-intercept −2.',[L(0,0,2,-2,5.46,'first'),P(0,0,2,'(0,2)'),L(3,0,-2,-2,1.46,'parallel'),P(3,0,-2,'(0,−2)')],['m = tan 120° = −√{3}','*√{3}x + y − 2 = 0*','Parallel line has the same slope','*√{3}x + y + 2 = 0*']);
+Q(14,'The perpendicular from the origin meets a line at (−2,9). Find the line.',[S(0,0,0,-2,9,'perpendicular',1),P(0,-2,9,'(−2,9)'),L(2,-2,9,7,11,'line'),T(1,-1.5,8,'90°')],['Slope of perpendicular = − [[9|2]]','Slope of line = [[2|9]]','y − 9 = [[2|9]] (x + 2)','*2x − 9y + 85 = 0*']);
+Q(15,'L = 124.942 at C = 20 and L = 125.134 at C = 110. Express L in terms of C.',[L(0,1,2,7,5,'L against C (not to scale)'),P(0,1,2,'(20, 124.942)'),P(0,7,5,'(110, 125.134)')],['m = [[125.134 − 124.942|110 − 20]] = [[0.192|90]]','*L = [[0.192|90]] (C − 20) + 124.942*']);
+Q(16,'980 litres sell at Rs 14 and 1220 at Rs 16. How many at Rs 17?',[L(0,1,1,5,5,'demand (not to scale)'),P(0,1,1,'(14, 980)'),P(0,5,5,'(16, 1220)'),P(2,7,7,'(17, ?)')],['m = [[1220 − 980|16 − 14]] = 120','D − 980 = 120(p − 14)','At p = 17: *D = 1340 litres*']);
+Q(17,'P(a,b) is the mid-point of a segment between the axes. Show x/a + y/b = 2.',[L(0,0,4,6,0,'l'),P(0,3,2,'P(a,b)'),P(1,6,0,'(2a,0)'),P(1,0,4,'(0,2b)')],['P is the mid-point, so the ends are (2a, 0) and (0, 2b)','[[x|2a]] + [[y|2b]] = 1','*[[x|a]] + [[y|b]] = 2*']);
+Q(18,'R(h,k) divides a segment between the axes in ratio 1 : 2. Find the line.',[L(0,0,6,6,0,'l'),P(0,4,2,'R(h,k)'),P(1,6,0,'(a,0)'),P(1,0,6,'(0,b)')],['Take the ratio 1 : 2 from the x-axis end (a, 0) to (0, b)','h = [[2a|3]] and k = [[b|3]]','a = [[3h|2]] and b = 3k','*2kx + hy = 3hk*','If the ratio starts from the y-axis end: kx + 2hy = 3hk']);
+Q(19,'Prove that (3,0), (−2,−2), (8,2) are collinear.',[P(0,3,0,'(3,0)'),P(0,-2,-2,'(−2,−2)'),P(0,8,2,'(8,2)'),L(2,-2,-2,8,2,'')],['Line through the first two: y = [[2|5]] (x − 3)','2x − 5y − 6 = 0','Put (8, 2): 16 − 10 − 6 = 0','*The third point is on the line, so they are collinear*']);
+add(0,'Distance of a point from a line','How far is P(x₁,y₁) from the line Ax + By + C = 0?',[L(0,6,0,0,4,'Ax+By+C=0'),P(0,6,0,'Q'),P(0,0,4,'R'),P(1,5,4,'P(x₁,y₁)'),P(1,3.46,1.69,'M'),S(1,5,4,3.46,1.69,'d',1)],
+['d is the length of the perpendicular PM','The line meets the axes at Q( − [[C|A]] , 0 ) and R( 0 , − [[C|B]] )','Area of triangle PQR = [[1|2]] × PM × QR, so PM = [[2 × area|QR]]','Area gives 2·area = ∣ [[C|AB]] ∣ ∣Ax₁ + By₁ + C∣ and QR = ∣ [[C|AB]] ∣ √{A² + B²}','*d = [[∣Ax₁ + By₁ + C∣|√{A² + B²}]]*']);
+add(0,'Distance between parallel lines','Two lines with the same slope m.',[L(0,1,0,5,4,'y = mx + c₁'),L(0,1,2,5,6,'y = mx + c₂'),P(1,1,0,'A'),S(1,1,0,0,1,'d',1)],
+['Parallel lines: y = mx + c₁ and y = mx + c₂','Line 1 meets the x-axis at A( − [[c₁|m]] , 0 )','d = distance of A from line 2 = [[∣c₁ − c₂∣|√{1 + m²}]]','*In general form: d = [[∣C₁ − C₂∣|√{A² + B²}]]*']);
+
+add(1,'Example 9','Find the distance of (3,−5) from the line 3x − 4y − 26 = 0.',[L(0,2,-5,8,-0.5,'3x−4y−26=0'),P(0,3,-5,'(3,−5)')],
+['A = 3, B = −4, C = −26 and (x₁,y₁) = (3,−5)','d = [[∣3·3 + (−4)(−5) − 26∣|√{3² + (−4)²}]]','= [[∣9 + 20 − 26∣|5]] = *[[3|5]]*']);
+add(1,'Example 10','Find the distance between the parallel lines 3x − 4y + 7 = 0 and 3x − 4y + 5 = 0.',[L(0,-3,-0.5,5,5.5,'C₁ = 7'),L(0,-3,-1,5,5,'C₂ = 5')],
+['A = 3, B = −4, C₁ = 7, C₂ = 5','d = [[∣7 − 5∣|√{3² + (−4)²}]]','*d = [[2|5]]*']);
+add(1,'Example 11','The lines 2x + y − 3 = 0, 5x + ky − 3 = 0 and 3x − y − 2 = 0 are concurrent. Find k.',[L(0,0,3,2,-1,'(1)'),L(0,-2,-4,2,4,'(3)'),L(2,-1,-4,3,6,'(2)'),P(1,1,1,'(1,1)')],
+['Concurrent means all three pass through one point','Add (1) and (3): 5x = 5, so *x = 1, y = 1*','(1,1) lies on (2): 5(1) + k(1) − 3 = 0','*k = −2*']);
+add(1,'Example 12','Find the distance of the line 4x − y = 0 from P(4,1), measured along the line at 135° to the x-axis.',[L(0,0,0,1,4,'4x−y=0'),P(0,4,1,'P(4,1)'),L(1,4,1,1,4,'x+y−5=0'),P(2,1,4,'Q(1,4)')],
+['Slope of the second line = tan 135° = −1','y − 1 = −(x − 4), so x + y − 5 = 0','Solve with 4x − y = 0: 5x = 5, so *Q(1,4)*','PQ = √{(1 − 4)² + (4 − 1)²} = *3√{2}*']);
+add(1,'Example 13','Find the image of (1,2) in the mirror line x − 3y + 4 = 0.',[L(0,-4,0,5,3,'x−3y+4=0'),P(0,1,2,'P(1,2)'),P(2,1.2,1.4,'Q(h,k)'),S(1,1,2,1.2,1.4,'',1)],
+['The line is the perpendicular bisector of PQ','Slope of PQ = −3: [[k − 2|h − 1]] = −3, so *3h + k = 5*','Mid-point ( [[h + 1|2]] , [[k + 2|2]] ) lies on the line: *h − 3k = −3*','Solving: *( [[6|5]] , [[7|5]] )*']);
+add(1,'Example 14','Show that the lines y = m₁x + c₁, y = m₂x + c₂ and x = 0 enclose an area [[(c₁ − c₂)²|2∣m₁ − m₂∣]].',[L(0,-2,-1,3,4,'m₁'),L(0,-1,4,4,-1,'m₂'),P(1,0,1,'(0,c₁)'),P(1,0,3,'(0,c₂)'),P(2,1,2,'R'),G(3,[0,1],[0,3],[1,2])],
+['Two vertices are on the y-axis: (0,c₁) and (0,c₂). Base = ∣c₁ − c₂∣','Solving the two lines: x = [[c₂ − c₁|m₁ − m₂]] for the third vertex R','Height = distance of R from the y-axis = ∣x∣','Area = [[1|2]] × base × height','*= [[(c₁ − c₂)²|2∣m₁ − m₂∣]]*']);
+add(1,'Example 15','A line has its segment between 5x − y + 4 = 0 and 3x + 4y − 4 = 0 bisected at (1,5). Find its equation.',[L(0,-1,-1,0.5,6.5,'5x−y+4=0'),L(0,-1,1.75,3,-1.25,'3x+4y−4=0'),P(0,1,5,'(1,5)'),L(3,0.87,0.35,1.13,9.65,'required')],
+['Let the line meet them at (α₁,β₁) and (α₂,β₂): β₁ = 5α₁ + 4 and β₂ = [[4 − 3α₂|4]]','Mid-point (1,5): α₁ + α₂ = 2 and [[β₁ + β₂|2]] = 5','This gives 20α₁ − 3α₂ = 20. Solving: α₁ = [[26|23]], α₂ = [[20|23]]','β₁ = 5 × [[26|23]] + 4 = [[222|23]]','Slope = [[β₁ − 5|α₁ − 1]] = [[107/23|3/23]] = [[107|3]]','y − 5 = [[107|3]](x − 1), so *107x − 3y − 92 = 0*']);
+add(1,'Example 16','Show that points equidistant from 3x − 2y = 5 and 3x + 2y = 5 lie on a straight line.',[L(0,1,-1,3,2,'3x−2y=5'),L(0,1,1,3,-2,'3x+2y=5'),L(1,-1,0,4,0,'y = 0'),L(2,1.67,-3,1.67,3,'x = 5/3')],
+['Let (h,k) be equidistant: [[∣3h − 2k − 5∣|√{13}]] = [[∣3h + 2k − 5∣|√{13}]]','Case 1: 3h − 2k − 5 = 3h + 2k − 5, so *k = 0*','Case 2: −(3h − 2k − 5) = 3h + 2k − 5, so *h = [[5|3]]*','Both y = 0 and x = 5/3 are straight lines']);
+
+const E=(no,q,fig,lines)=>add(4,'Question '+no,q,fig,lines);
+E(1,'Reduce to slope-intercept form: (i) x + 7y = 0, (ii) 6x + 3y − 5 = 0, (iii) y = 0.',[L(0,-7,1,7,-1,'(i)'),L(1,0,1.67,1.5,-1.33,'(ii)'),L(2,-3,0,3,0,'(iii)')],
+['(i) y = − [[1|7]] x: slope *− [[1|7]]*, y-intercept *0*','(ii) y = −2x + [[5|3]]: slope *−2*, y-intercept *[[5|3]]*','(iii) y = 0x + 0: slope *0*, y-intercept *0*']);
+E(2,'Reduce to intercept form: (i) 3x + 2y − 12 = 0, (ii) 4x − 3y = 6, (iii) 3y + 2 = 0.',[L(0,4,0,0,3,'(i)'),L(1,1.5,0,0,-2,'(ii)'),L(2,-3,-0.67,4,-0.67,'(iii)')],
+['(i) [[x|4]] + [[y|3]] = 1: intercepts *4 and 3*','(ii) [[x|3/2]] + [[y|−2]] = 1: intercepts *[[3|2]] and −2*','(iii) y = − [[2|3]]: y-intercept *− [[2|3]]*, no x-intercept (parallel to the x-axis)']);
+E(3,'Find the distance of (−1,1) from the line 12(x + 6) = 5(y − 2).',[L(0,-7,-0.4,-5,4.4,'l'),P(0,-1,1,'(−1,1)')],
+['Rewrite: 12x − 5y + 82 = 0','d = [[∣12(−1) − 5(1) + 82∣|√{12² + 5²}]]','= [[65|13]] = *5*']);
+E(4,'Find the points on the x-axis whose distance from x/3 + y/4 = 1 is 4 units.',[L(0,3,0,0,4,'4x+3y−12=0'),P(1,8,0,'(8,0)'),P(1,-2,0,'(−2,0)')],
+['Line: 4x + 3y − 12 = 0. Point (a, 0)','[[∣4a − 12∣|5]] = 4, so ∣4a − 12∣ = 20','4a − 12 = 20 or 4a − 12 = −20','Points: *(8, 0) and (−2, 0)*']);
+E(5,'Find the distance between (i) 15x + 8y − 34 = 0 and 15x + 8y + 31 = 0, (ii) l(x + y) + p = 0 and l(x + y) − r = 0.',[L(0,0,4,4,0,'C₁'),L(0,1,5,5,1,'C₂')],
+['(i) d = [[∣−34 − 31∣|√{15² + 8²}]] = [[65|17]]','(ii) Write as lx + ly + p = 0 and lx + ly − r = 0','d = [[∣p + r∣|√{l² + l²}]] = *[[∣p + r∣|√{2}∣l∣]]*']);
+E(6,'Line parallel to 3x − 4y + 2 = 0 through (−2,3).',[L(0,-4,-2.5,4,3.5,'given'),L(1,-6,0,2,6,'required'),P(0,-2,3,'(−2,3)')],
+['Parallel lines differ only in the constant: 3x − 4y + k = 0','Put (−2,3): −6 − 12 + k = 0, so k = 18','*3x − 4y + 18 = 0*']);
+E(7,'Line perpendicular to x − 7y + 5 = 0 with x-intercept 3.',[L(0,-5,0,9,2,'given'),L(1,3,0,2,7,'required'),P(1,3,0,'(3,0)')],
+['Slope of the given line = [[1|7]], so the required slope = −7','Through (3,0): y = −7(x − 3)','*7x + y − 21 = 0*']);
+E(8,'Find the angles between √3x + y = 1 and x + √3y = 1.',[L(0,-1,2.73,1,-0.73,'√3x+y=1'),L(0,-1,1.155,3,-1.155,'x+√3y=1')],
+['m₁ = −√{3} and m₂ = − [[1|√{3}]]','m₂ − m₁ = [[2|√{3}]] and 1 + m₁m₂ = 2','tan θ = [[1|√{3}]], so *θ = 30°*','The other angle is *150°*']);
+E(9,'The line through (h,3) and (4,1) meets 7x − 9y − 19 = 0 at right angle. Find h.',[L(0,-1,-2.67,5,1.78,'7x−9y−19=0'),P(0,4,1,'(4,1)'),P(1,2.44,3,'(h,3)'),L(1,4,1,2.44,3,'line')],
+['Slope of the given line = [[7|9]]','Slope of the other line = [[1 − 3|4 − h]] = [[−2|4 − h]]','[[7|9]] × [[−2|4 − h]] = −1, so 14 = 9(4 − h)','*h = [[22|9]]*']);
+E(10,'Prove: the line through (x₁,y₁) parallel to Ax + By + C = 0 is A(x − x₁) + B(y − y₁) = 0.',[L(0,0,4,5,0,'Ax+By+C=0'),L(1,1,5.6,6,1.6,'parallel'),P(1,3,4,'(x₁,y₁)')],
+['A parallel line has the form Ax + By + k = 0','It passes through (x₁,y₁): k = −Ax₁ − By₁','*A(x − x₁) + B(y − y₁) = 0*']);
+E(11,'Two lines through (2,3) meet at 60°. One has slope 2. Find the other.',[L(0,1,1,3,5,'m = 2'),P(0,2,3,'(2,3)'),L(1,-1,2.82,5,3.18,'m = 0.06'),L(2,0,6.03,4,-0.03,'m = −1.5')],
+['tan 60° = √{3} = ∣ [[m − 2|1 + 2m]] ∣','Case 1: m − 2 = √{3}(1 + 2m), so *m = − [[8 + 5√{3}|11]]*','Case 2: m − 2 = −√{3}(1 + 2m), so *m = [[5√{3} − 8|11]]*','Each line: *y − 3 = m(x − 2)*']);
+E(12,'Find the right bisector of the segment joining (3,4) and (−1,2).',[S(0,3,4,-1,2,'',1),P(0,3,4,'(3,4)'),P(0,-1,2,'(−1,2)'),P(1,1,3,'mid-point'),L(2,-1,7,3,-1,'2x+y−5=0')],
+['Mid-point = (1, 3)','Slope of the segment = [[2|4]] = [[1|2]], so the bisector has slope −2','y − 3 = −2(x − 1)','*2x + y − 5 = 0*']);
+E(13,'Find the foot of the perpendicular from (−1,3) to 3x − 4y − 16 = 0.',[L(0,-2,-5.5,7,1.25,'3x−4y−16=0'),P(0,-1,3,'(−1,3)'),P(1,2.72,-1.96,'foot'),S(1,-1,3,2.72,-1.96,'',1)],
+['Foot is (h,k). Slope of the line = [[3|4]], so the perpendicular has slope − [[4|3]]','[[k − 3|h + 1]] = − [[4|3]], so 4h + 3k = 5','(h,k) lies on the line: 3h − 4k = 16','Solving: *( [[68|25]] , − [[49|25]] )*']);
+E(14,'The perpendicular from the origin to y = mx + c meets it at (−1,2). Find m and c.',[S(0,0,0,-1,2,'',1),P(0,-1,2,'(−1,2)'),L(1,-3,1,3,4,'y = mx + c')],
+['Slope of the perpendicular from O = [[2|−1]] = −2','So m = [[1|2]]','(−1,2) is on the line: 2 = [[1|2]](−1) + c','*m = [[1|2]], c = [[5|2]]*']);
+E(15,'p and q are the perpendiculars from the origin to x cosθ − y sinθ = k cos2θ and x secθ + y cosecθ = k. Prove p² + 4q² = k².',[L(0,0,4,6,0,'l₁'),L(0,1,6,6,1,'l₂'),S(1,0,0,2,2.4,'p',1),S(2,0,0,3.5,3.5,'q',1)],
+['First line: p = [[∣k cos2θ∣|√{cos²θ + sin²θ}]] = ∣k cos2θ∣, so p² = k²cos²2θ','Second line: q = [[∣k∣|√{sec²θ + cosec²θ}]]. Here sec²θ + cosec²θ = [[1|sin²θcos²θ]]','So q² = k² sin²θcos²θ and 4q² = k² sin²2θ','p² + 4q² = k²(cos²2θ + sin²2θ) = *k²*']);
+E(16,'Triangle A(2,3), B(4,−1), C(1,2). Find the altitude from A: equation and length.',[G(0,[2,3],[4,-1],[1,2]),P(0,2,3,'A'),P(0,4,-1,'B'),P(0,1,2,'C'),S(1,2,3,1,2,'altitude',1)],
+['Slope of BC = [[2 + 1|1 − 4]] = −1, so the altitude has slope 1','y − 3 = x − 2: *x − y + 1 = 0*','BC: x + y − 3 = 0. Length = [[∣2 + 3 − 3∣|√{2}]] = *√{2}*','The altitude passes through C, so the angle at C is a right angle']);
+E(17,'p is the perpendicular from the origin to the line with intercepts a and b. Show 1/p² = 1/a² + 1/b².',[L(0,0,4,6,0,'l'),P(0,6,0,'(a,0)'),P(0,0,4,'(0,b)'),S(1,0,0,1.85,2.77,'p',1)],
+['Line: [[x|a]] + [[y|b]] = 1, i.e. bx + ay − ab = 0','p = [[∣−ab∣|√{a² + b²}]], so p² = [[a²b²|a² + b²]]','[[1|p²]] = [[a² + b²|a²b²]]','*[[1|p²]] = [[1|b²]] + [[1|a²]]*']);
+
+
+const M=(no,q,fig,lines)=>add(5,'Question '+no,q,fig,lines);
+M(1,'For which k is (k−3)x − (4−k²)y + k² − 7k + 6 = 0 (a) parallel to the x-axis, (b) parallel to the y-axis, (c) through the origin?',[L(0,-3,2,3,2,'(a)'),L(1,1,-3,1,3,'(b)'),L(2,-3,-3,3,3,'(c)')],
+['(a) Parallel to the x-axis: coefficient of x is zero, so *k = 3*','(b) Parallel to the y-axis: coefficient of y is zero, 4 − k² = 0, so *k = ±2*','(c) Through the origin: k² − 7k + 6 = 0, so *k = 1 or 6*']);
+M(2,'Find the lines whose intercepts have sum 1 and product −6.',[L(0,3,0,0,-2,'a = 3, b = −2'),L(1,-2,0,0,3,'a = −2, b = 3')],
+['a + b = 1 and ab = −6, so a and b are roots of t² − t − 6 = 0','t = 3 or t = −2','(a,b) = (3,−2): [[x|3]] + [[y|−2]] = 1, so *2x − 3y − 6 = 0*','(a,b) = (−2,3): [[x|−2]] + [[y|3]] = 1, so *3x − 2y + 6 = 0*']);
+M(3,'Find the points on the y-axis at distance 4 from x/3 + y/4 = 1.',[L(0,3,0,0,4,'4x+3y−12=0'),P(1,0,10.67,'(0,32/3)'),P(1,0,-2.67,'(0,−8/3)')],
+['Line: 4x + 3y − 12 = 0. Point (0,b)','[[∣3b − 12∣|5]] = 4, so 3b − 12 = ±20','*(0, [[32|3]] ) and (0, − [[8|3]] )*']);
+M(4,'Find the perpendicular distance from the origin to the line joining (cosθ, sinθ) and (cosφ, sinφ).',[P(0,0.6,0.8,'(cosθ,sinθ)'),P(0,0.8,-0.6,'(cosφ,sinφ)'),S(0,0.6,0.8,0.8,-0.6),S(1,0,0,0.7,0.1,'d',1)],
+['Let α = [[θ + φ|2]]. Slope = [[sinφ − sinθ|cosφ − cosθ]] = −cot α','y − sinθ = −cot α (x − cosθ), so x cosα + y sinα = cos(θ − α)','Line: x cosα + y sinα = cos [[θ − φ|2]]','Distance from O = *∣cos [[θ − φ|2]]∣*']);
+M(5,'Line parallel to the y-axis through the intersection of x − 7y + 5 = 0 and 3x + y = 0.',[L(0,-5,0,5,1.43,'x−7y+5=0'),L(0,-1,3,1,-3,'3x+y=0'),P(1,-0.23,0.68,'point'),L(2,-0.23,-3,-0.23,3,'x = −5/22')],
+['From 3x + y = 0: y = −3x','x − 7(−3x) + 5 = 0, so x = − [[5|22]]','Parallel to the y-axis: *x = − [[5|22]]*, i.e. 22x + 5 = 0']);
+M(6,'Line perpendicular to x/4 + y/6 = 1 through the point where it meets the y-axis.',[L(0,4,0,0,6,'given'),P(0,0,6,'(0,6)'),L(1,-4,3.33,4,8.67,'required')],
+['Meets the y-axis at (0,6). Slope of the given line = − [[6|4]] = − [[3|2]]','Perpendicular slope = [[2|3]]','y = [[2|3]]x + 6, so *2x − 3y + 18 = 0*']);
+M(7,'Area of the triangle formed by y − x = 0, x + y = 0 and x − k = 0.',[G(0,[0,0],[3,3],[3,-3]),P(0,0,0,'O'),P(1,3,3,'(k,k)'),P(1,3,-3,'(k,−k)')],
+['Vertices: O(0,0), (k,k) and (k,−k)','Base = 2∣k∣ on the line x = k, height = ∣k∣','Area = [[1|2]] × 2∣k∣ × ∣k∣ = *k² square units*']);
+M(8,'Find p so that 3x + y − 2 = 0, px + 2y − 3 = 0 and 2x − y − 3 = 0 meet at one point.',[L(0,0,2,2,-4,'(1)'),L(0,0,-3,2,1,'(3)'),L(2,0,1.5,2,-3.5,'(2)'),P(1,1,-1,'(1,−1)')],
+['Add the first and third: 5x = 5, so x = 1 and y = −1','(1,−1) lies on the second line: p − 2 − 3 = 0','*p = 5*']);
+M(9,'If y = m₁x + c₁, y = m₂x + c₂, y = m₃x + c₃ are concurrent, show m₁(c₂ − c₃) + m₂(c₃ − c₁) + m₃(c₁ − c₂) = 0.',[L(0,-2,-1,4,5,'l₁'),L(0,-2,5,4,-1,'l₂'),L(0,-2,2,4,2,'l₃'),P(1,1,2,'common point')],
+['Lines 1 and 2 meet at x = [[c₂ − c₁|m₁ − m₂]], y = [[m₁c₂ − m₂c₁|m₁ − m₂]]','This point lies on line 3: y = m₃x + c₃','m₁c₂ − m₂c₁ = m₃(c₂ − c₁) + c₃(m₁ − m₂)','Collect the terms: *m₁(c₂ − c₃) + m₂(c₃ − c₁) + m₃(c₁ − c₂) = 0*']);
+M(10,'Lines through (3,2) at 45° to x − 2y = 3.',[L(0,-1,-2,5,1,'x−2y=3'),P(0,3,2,'(3,2)'),L(1,2,-1,4,5,'m = 3'),L(2,0,3,6,1,'m = −1/3')],
+['Given slope = [[1|2]]. tan 45° = 1 = ∣ [[m − 1/2|1 + m/2]] ∣','m − [[1|2]] = 1 + [[m|2]] gives m = 3','m − [[1|2]] = −1 − [[m|2]] gives m = − [[1|3]]','*3x − y − 7 = 0* and *x + 3y − 9 = 0*']);
+M(11,'Line through the intersection of 4x + 7y − 3 = 0 and 2x − 3y + 1 = 0 with equal intercepts.',[L(0,-2,1.57,3,-1.29,'4x+7y−3=0'),L(0,-2,-1,3,2.33,'2x−3y+1=0'),P(1,0.08,0.38,'point'),L(2,-1,1.46,2,-1.54,'x+y=6/13')],
+['Solve: from 2x − 3y + 1 = 0 doubled, 13y = 5, so point ( [[1|13]] , [[5|13]] )','Equal intercepts: x + y = a, so a = [[6|13]]','*13x + 13y − 6 = 0*','The line through the origin and the point, 5x − y = 0, also has equal (zero) intercepts']);
+M(12,'Show that the line through the origin making angle θ with y = mx + c is [[y|x]] = [[m ± tanθ|1 ∓ m tanθ]].',[L(0,-2,-1,4,3,'y = mx + c'),L(1,0,0,5,5,'required')],
+['Let the required slope be n. Then tanθ = ∣ [[n − m|1 + mn]] ∣','So n − m = ± tanθ (1 + mn)','n(1 ∓ m tanθ) = m ± tanθ','Line through O is y = nx: *[[y|x]] = [[m ± tanθ|1 ∓ m tanθ]]*']);
+M(13,'In what ratio does x + y = 4 divide the join of (−1,1) and (5,7)?',[S(0,-1,1,5,7),P(0,-1,1,'(−1,1)'),P(0,5,7,'(5,7)'),L(1,0,4,4,0,'x+y=4'),P(2,1,3,'(1,3)')],
+['Let the ratio be k : 1. Point = ( [[5k − 1|k + 1]] , [[7k + 1|k + 1]] )','On x + y = 4: 12k = 4(k + 1), so k = [[1|2]]','Ratio *1 : 2* (the point is (1,3))']);
+M(14,'Find the distance of 4x + 7y + 5 = 0 from (1,2) along 2x − y = 0.',[L(0,-3,1,3,-2.43,'4x+7y+5=0'),L(1,-1,-2,2,4,'2x−y=0'),P(0,1,2,'(1,2)'),P(2,-0.28,-0.56,'Q')],
+['(1,2) lies on 2x − y = 0. Put y = 2x in the first line: 18x + 5 = 0','x = − [[5|18]], y = − [[5|9]]. Q( − [[5|18]] , − [[5|9]] )','PQ = √{( [[23|18]] )² + ( [[23|9]] )²} = [[23|18]] √{5}','*Distance = [[23√{5}|18]] units*']);
+M(15,'Find the direction of a line through (−1,2) meeting x + y = 4 at distance 3 from (−1,2).',[P(0,-1,2,'(−1,2)'),L(0,0,4,4,0,'x+y=4'),L(1,-3,2,4,2,'α = 0°'),L(2,-1,-1,-1,6,'α = 90°')],
+['Point on the line: (−1 + 3cosα, 2 + 3sinα)','It lies on x + y = 4: 3(cosα + sinα) = 3','cosα + sinα = 1, so sin(α + 45°) = [[1|√{2}]]','α + 45° = 45° or 135°, so *α = 0° or 90°*','Lines: y = 2 (meets at (2,2)) and x = −1 (meets at (−1,5))']);
+M(16,'The hypotenuse has ends (1,3) and (−4,1). Find the legs parallel to the axes.',[S(0,1,3,-4,1,'',1),P(0,1,3,'(1,3)'),P(0,-4,1,'(−4,1)'),L(1,1,-1,1,5,'x = 1'),L(1,-6,1,3,1,'y = 1'),L(2,-4,-1,-4,5,'x = −4'),L(2,-6,3,3,3,'y = 3')],
+['The right-angle vertex has the x of one end and the y of the other','Vertex (1,1): legs *x = 1* and *y = 1*','Vertex (−4,3): legs *x = −4* and *y = 3*']);
+M(17,'Find the image of (3,8) in the mirror x + 3y = 7.',[L(0,-4,3.67,7,0,'x+3y=7'),P(0,3,8,'P(3,8)'),P(1,-1,-4,'Q(−1,−4)'),S(1,3,8,-1,-4,'',1)],
+['Image Q(h,k). The line has slope − [[1|3]], so PQ has slope 3: [[k − 8|h − 3]] = 3, giving 3h − k = 1','Mid-point ( [[h + 3|2]] , [[k + 8|2]] ) lies on the line: h + 3k = −13','Solving: h = −1, k = −4','*Image = (−1, −4)*']);
+M(18,'The lines y = 3x + 1 and 2y = x + 3 are equally inclined to y = mx + 4. Find m.',[L(0,-1,-2,2,7,'y=3x+1'),L(0,-1,1,5,4,'2y=x+3'),L(1,-1,2.85,2,6.3,'y=mx+4')],
+['Slopes 3 and [[1|2]]. Angle from the first to the third line = angle from the third to the second','[[m − 3|1 + 3m]] = [[1/2 − m|1 + m/2]]','(m − 3)(2 + m) = (1 − 2m)(1 + 3m), which gives 7m² − 2m − 7 = 0','*m = [[1 ± 5√{2}|7]]*']);
+M(19,'The sum of distances of P(x,y) from x + y − 5 = 0 and 3x − 2y + 7 = 0 is always 10. Show P moves on a line.',[L(0,-1,6,5,0,'x+y−5=0'),L(0,-3,-1,3,8,'3x−2y+7=0')],
+['[[∣x + y − 5∣|√{2}]] + [[∣3x − 2y + 7∣|√{13}]] = 10','Remove the modulus signs: each choice of signs gives [[±(x + y − 5)|√{2}]] ± [[(3x − 2y + 7)|√{13}]] = 10','Each is of the form Ax + By + C = 0','*So P moves on a straight line (a different line in each region)*']);
+M(20,'Find the line equidistant from 9x + 6y − 7 = 0 and 3x + 2y + 6 = 0.',[L(0,-2,4.17,2,-1.83,'9x+6y−7=0'),L(0,-2,0,2,-6,'3x+2y+6=0'),L(1,-2,2.08,2,-3.92,'required')],
+['Write the second as 9x + 6y + 18 = 0','Required line: 9x + 6y + C = 0 with C = [[−7 + 18|2]] = [[11|2]]','*18x + 12y + 11 = 0*']);
+M(21,'A ray from (1,2) reflects at A on the x-axis and passes through (5,3). Find A.',[P(0,1,2,'(1,2)'),P(0,5,3,'(5,3)'),P(1,2.6,0,'A'),S(2,1,2,2.6,0,'',1),S(2,2.6,0,5,3,'',1)],
+['Reflect (5,3) in the x-axis to get (5,−3)','The incident ray and the reflected image line up: line through (1,2) and (5,−3)','y − 2 = − [[5|4]](x − 1). Put y = 0: x − 1 = [[8|5]]','*A = ( [[13|5]] , 0 )*']);
+M(22,'Prove the product of perpendiculars from (±√{a² − b²}, 0) to [[x|a]]cosθ + [[y|b]]sinθ = 1 is b².',[P(0,-4,0,'(−√(a²−b²),0)'),P(0,4,0,'(√(a²−b²),0)'),L(1,-3,4,5,-2,'line')],
+['Line: bx cosθ + ay sinθ − ab = 0. Let s = √{a² − b²}','d₁ = [[∣b s cosθ − ab∣|√{b²cos²θ + a²sin²θ}]] and d₂ = [[∣−b s cosθ − ab∣|√{b²cos²θ + a²sin²θ}]]','d₁d₂ = [[∣a²b² − b²(a² − b²)cos²θ∣|b²cos²θ + a²sin²θ]]','The numerator is b²(a² sin²θ + b² cos²θ)','*d₁d₂ = b²*']);
+M(23,'Paths 2x − 3y + 4 = 0 and 3x + 4y − 5 = 0 cross. Find the quickest path to 6x − 7y + 8 = 0.',[L(0,-3,-0.67,3,3.33,'2x−3y+4=0'),L(0,-3,3.5,3,-1,'3x+4y−5=0'),L(0,-3,-1.43,3,3.71,'6x−7y+8=0'),P(1,-0.06,1.29,'junction'),L(2,-3,4.72,3,-2.27,'shortest')],
+['Junction: 17x + 1 = 0, so ( − [[1|17]] , [[22|17]] )','The shortest route is the perpendicular to 6x − 7y + 8 = 0','Slope of the target = [[6|7]], so the path has slope − [[7|6]]','y − [[22|17]] = − [[7|6]] (x + [[1|17]]), so *119x + 102y − 125 = 0*']);
+
+function draw(f,n){
+ const X=[0],Y=[0];
+ f.forEach(e=>{if('PAT'.includes(e[0])){X.push(e[2]);Y.push(e[3])}else if(e[0]==='G')e[2].forEach(p=>{X.push(p[0]);Y.push(p[1])});else{X.push(e[2],e[4]);Y.push(e[3],e[5])}});
+ const x0=Math.min(...X)-2,x1=Math.max(...X)+2,y0=Math.min(...Y)-2,y1=Math.max(...Y)+2,k=500/Math.max(x1-x0,y1-y0),W=(x1-x0)*k,H=(y1-y0)*k,x=v=>(v-x0)*k,y=v=>(y1-v)*k;
+ const ln=(a,b,c,d,col,w,x_='')=>`<line x1="${x(a)}" y1="${y(b)}" x2="${x(c)}" y2="${y(d)}" stroke="${col}" stroke-width="${w}" ${x_}/>`;
+ const tx=(a,b,t,col='var(--ink)')=>`<text x="${a}" y="${b}" fill="${col}" font-size="18" font-weight="600" stroke="var(--panel)" stroke-width="4" paint-order="stroke">${t}</text>`;
+ let o=ln(x0,0,x1,0,'currentColor',1.5)+ln(0,y0,0,y1,'currentColor',1.5)+tx(W-16,y(0)-6,'X')+tx(x(0)+6,16,'Y')+tx(x(0)-18,y(0)+18,'O');
+ f.forEach(e=>{const[t,s,a,b,c,d,g,h]=e;if(s>n)return;let r='';
+  if(t==='G')r=`<polygon points="${a.map(p=>x(p[0])+','+y(p[1]))}" fill="var(--blue)" opacity=".18" stroke="var(--blue)" stroke-width="3"/>`;
+  if(t==='P')r=`<circle cx="${x(a)}" cy="${y(b)}" r="6" fill="var(--hot)"/>`+tx(x(a)+8,y(b)-9,c);
+  if(t==='T')r=tx(x(a),y(b),c,'var(--hot)');
+  if(t==='S')r=ln(a,b,c,d,h?'var(--hot)':'var(--blue)',h?5:3)+(g?tx((x(a)+x(c))/2+6,(y(b)+y(d))/2-6,g):'');
+  if(t==='L'){const u=c-a,v=d-b,l=Math.hypot(u,v),i=u/l*1.2,j=v/l*1.2;r=ln(a-i,b-j,c+i,d+j,'var(--blue)',3)+tx(x(c)+6,y(d)+4,g,'var(--blue)')}
+  if(t==='A'){const R=36,at=q=>[x(a)+R*Math.cos(q*Math.PI/180),y(b)-R*Math.sin(q*Math.PI/180)],p=at(c),q=at(d),m=(c+d)/2*Math.PI/180;r=`<path d="M${p}A${R} ${R} 0 0 0 ${q}" fill="none" stroke="var(--hot)" stroke-width="4"/>`+tx(x(a)+52*Math.cos(m)-8,y(b)-52*Math.sin(m),g,'var(--hot)')}
+  o+=`<g class="${s&&s===n?'new':''}">${r}</g>`});
+ $('fig').setAttribute('viewBox',`0 0 ${W} ${H}`);$('fig').innerHTML=o;
+}
+let k=0,i=0,n=0;
+const names=[
+ 'Concepts & Formulae',
+ 'NCERT Examples 1–16',
+ 'Exercise 9.1',
+ 'Exercise 9.2 — Equations of a Line',
+ 'Exercise 9.3 — Distance from a Line',
+ 'Miscellaneous Exercise'
+],c=$('pad'),g=c.getContext('2d');
+function wipe(){c.width=c.clientWidth;c.height=c.clientHeight}
+function show(){const p=D[k][i];$('title').textContent=`${p.title}  ·  ${i+1} / ${D[k].length}`;$('q').textContent=p.q;$('sol').innerHTML=p.lines.slice(0,n).map(l=>`<div class="ln">${fmt(l)}</div>`).join('');$('more').disabled=n>=p.lines.length;$('work').hidden=!k;draw(p.fig,n);
+ [...$('tabs').children].forEach((b,j)=>b.className=j===k?'on':'');$('pick').value=i}
+function go(a,b){k=a;i=b;n=0;$('pick').innerHTML=D[k].map((p,j)=>`<option value="${j}">${p.title}</option>`).join('');show();wipe()}
+names.forEach((t,j)=>{
+ const b=document.createElement('button');
+ b.type='button';
+ b.textContent=`${t} (${D[j].length})`;
+ b.setAttribute('aria-label',`${t}, ${D[j].length} pages`);
+ b.onclick=()=>go(j,0);
+ $('tabs').append(b)
+});
+const more=()=>{if(n<D[k][i].lines.length){n++;show()}};
+$('more').onclick=$('fig').onclick=$('sol').onclick=more;
+$('hide').onclick=()=>{n=0;show()};
+$('prev').onclick=()=>go(k,Math.max(0,i-1));
+$('next').onclick=()=>go(k,Math.min(D[k].length-1,i+1));
+$('pick').onchange=e=>go(k,+e.target.value);
+$('clr').onclick=wipe;
+let on=false;
+const pt=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+c.onpointerdown=e=>{on=true;c.setPointerCapture(e.pointerId);g.beginPath();g.moveTo(...pt(e))};
+c.onpointermove=e=>{if(!on)return;g.strokeStyle=getComputedStyle(document.body).color;g.lineWidth=3;g.lineCap='round';g.lineTo(...pt(e));g.stroke()};
+c.onpointerup=c.onpointercancel=()=>on=false;
+go(0,0);
+</script></body></html>

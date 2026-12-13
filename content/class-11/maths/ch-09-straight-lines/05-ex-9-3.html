@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Straight Lines – Class 11 (Ex 9.3)</title>
+<meta name="claude:search" content="Smartboard slide deck for Class 11 maths chapter Straight Lines: formulas (distance, section, slope, angle, line forms, point-to-line distance) and worked solutions of Exercise 9.3 questions 2 to 9. Chalkboard look, arrow-key navigation.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0e5a45;--bg2:#06352a;--ink:#fffbe0;--hi:#ffe14d;--cy:#6fe3ff;--pk:#ff9fb0}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg2);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif}
+#stage{height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);background:radial-gradient(circle at 30% 20%,var(--bg),var(--bg2))}
+#slide{flex:1;overflow:auto;padding:3vh 5vw}
+h1{font-size:clamp(28px,5vw,64px);color:var(--hi);margin:0 0 2vh}
+h2{font-size:clamp(22px,3.4vw,44px);color:var(--hi);margin:0 0 2vh}
+.q{font-size:clamp(20px,2.8vw,38px);color:var(--hi);margin-bottom:2vh}
+.tag{float:right;border:2px solid var(--cy);color:var(--hi);padding:2px 10px;border-radius:6px;font-size:clamp(14px,1.6vw,22px)}
+.m{font-size:clamp(20px,3vw,40px);line-height:1.5;font-family:"Cambria Math",Cambria,Georgia,serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2vh 3vw}
+.box{border:2px solid rgba(255,255,255,.3);border-radius:12px;padding:1.5vh 1.5vw}
+.box b{color:var(--cy);display:block;font-family:"Segoe UI",sans-serif;font-size:.6em;margin-bottom:.3em}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 .15em}
+.fr i{display:block;font-style:normal;padding:0 .2em}
+.fr i:first-child{border-bottom:2px solid currentColor}
+.ans{color:var(--hi);border:3px double var(--hi);padding:.1em .5em;border-radius:8px;display:inline-block;margin-top:.3em}
+.note{color:var(--pk);font-size:.6em;font-family:"Segoe UI",sans-serif}
+.figs{display:flex;flex-wrap:wrap;gap:2vw;justify-content:center;margin-top:2vh}.fig{margin:0;flex:1 1 300px;max-width:420px;background:rgba(0,0,0,.2);border:2px solid rgba(255,255,255,.25);border-radius:12px;padding:6px}.fig svg{width:100%;height:auto;max-height:38vh}.fig figcaption{text-align:center;color:var(--cy);font-size:clamp(14px,1.6vw,22px)}
+#ov{position:fixed;inset:0;background:rgba(6,53,42,.98);display:flex;flex-direction:column;z-index:9}#ov[hidden]{display:none}#ovb{flex:1;display:flex;align-items:center;justify-content:center;padding:3vh 4vw;overflow:auto}#ovb .fig{flex:none;width:min(900px,95%);max-width:none}#ovb svg{max-height:68vh}#ovc{display:flex;gap:2vw;justify-content:center;align-items:center;padding:2vh;background:rgba(0,0,0,.35);flex-wrap:wrap}#d{background:var(--cy)}button:disabled{opacity:.35;cursor:default}
+.step{opacity:0;transition:opacity .3s}.step.on{opacity:1}
+#bar{display:flex;align-items:center;justify-content:space-between;padding:1vh 2vw;background:rgba(0,0,0,.35)}
+button{font-size:clamp(16px,2vw,26px);padding:.5em 1.2em;border:0;border-radius:10px;background:var(--hi);color:#222;cursor:pointer}
+#n{font-size:clamp(14px,1.8vw,24px)}
+</style></head><body>
+<div id="stage"><div id="slide"></div>
+<div id="bar"><button id="p">◀ Back</button><button id="d" style="display:none">📊 Show Diagram</button><span id="n"></span><button id="x">Next ▶</button></div></div>
+<div id="ov" hidden><div id="ovb"></div><div id="ovc"><button id="dp">◀ Back</button><span id="dn"></span><button id="dx">Next ▶</button><button id="dc">✕ Close</button></div></div>
+<script>
+const f=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+const S=[];
+const T=(t,body)=>S.push(`<h2>${t}</h2><div class="m">${body}</div>`);
+const Q=(n,q,body)=>S.push(`<span class="tag">Class 11 · Ex 9.3</span><div class="q"><b>Q${n}.</b> ${q}</div><div class="m" data-steps>${body}</div>`);
+S.push(`<h1>Straight Lines</h1><div class="m">Class 11 · Coordinate Geometry<br>Formulas &amp; Exercise 9.3 (Q2 – Q17)<br><span class="note">Use → / ← keys, Space, or tap the buttons. On solution slides, each press reveals the next step.</span></div>`);
+T('Distance, Section &amp; Mid-point',`<div class="grid"><div class="box"><b>Distance AB</b>AB = √[(x₂−x₁)² + (y₂−y₁)²]</div><div class="box"><b>Section formula (m : n)</b>P = ( ${f('mx₂ + nx₁','m + n')} , ${f('my₂ + ny₁','m + n')} )</div><div class="box"><b>Mid-point</b>P = ( ${f('x₁ + x₂','2')} , ${f('y₁ + y₂','2')} )</div></div>`);
+T('Area of Triangle &amp; Slope',`<div class="grid"><div class="box"><b>A(x₁,y₁) B(x₂,y₂) C(x₃,y₃)</b>ar ΔABC = ½ | x₁(y₂−y₃) + x₂(y₃−y₁) + x₃(y₁−y₂) |</div><div class="box"><b>Slope of a line</b>m = tan θ = ${f('y₂ − y₁','x₂ − x₁')}</div><div class="box"><b>Parallel lines</b>α = β ⇒ tan α = tan β<br>⇒ <span class="ans">m₁ = m₂</span></div></div>`);
+T('Perpendicular Lines &amp; Angle between Lines',`<div class="grid"><div class="box"><b>Perpendicular lines: β = α + 90°</b>tan β = tan(α + 90°) = −cot α = −${f('1','tan α')}<br>⇒ <span class="ans">m₁ × m₂ = −1</span></div><div class="box"><b>Angle θ between two lines</b>tan θ = | ${f('m₂ − m₁','1 + m₁m₂')} |<br><span class="note">Note: denominator is 1 <u>+</u> m₁m₂ (the board showed a minus sign by mistake).</span></div></div>`);
+T('Forms of the Equation of a Line (1)',`<div class="grid"><div class="box"><b>Point–slope form</b>m = ${f('y − y₀','x − x₀')} ⇒ y − y₀ = m(x − x₀)</div><div class="box"><b>Two-point form</b>${f('y − y₁','x − x₁')} = ${f('y₂ − y₁','x₂ − x₁')}<br>y − y₁ = m(x − x₁)</div></div>`);
+T('Forms of the Equation of a Line (2)',`<div class="grid"><div class="box"><b>Slope–intercept form</b>y = mx + c &nbsp; (y-intercept c)<br>y = m(x − d) &nbsp; (x-intercept d)</div><div class="box"><b>Intercept form ★</b>${f('x','a')} + ${f('y','b')} = 1<br>passes through (a, 0) and (0, b)</div><div class="box"><b>Horizontal &amp; vertical lines</b>x = 0 is the y-axis, y = 0 is the x-axis<br>y = ±a horizontal · x = ±a vertical</div></div>`);
+T('Distance Formulas',`<div class="grid"><div class="box"><b>Point P(x₁, y₁) from line Ax + By + C = 0</b>PM = | ${f('Ax₁ + By₁ + C','√(A² + B²)')} |</div><div class="box"><b>Between parallel lines Ax+By+C₁=0 and Ax+By+C₂=0</b>d = ${f('| C₁ − C₂ |','√(A² + B²)')}</div></div>`);
+Q(2,'Reduce to intercept form and find the intercepts: (i) 3x + 2y − 12 = 0 &nbsp; (ii) 4x − 3y = 6',
+`<div class="step">(i) 3x + 2y = 12 ⇒ ${f('x','4')} + ${f('y','6')} = 1</div><div class="step">⇒ <span class="ans">a = 4, b = 6</span></div><div class="step">(ii) 4x − 3y = 6 ⇒ ${f('4x','6')} − ${f('3y','6')} = 1 ⇒ ${f('x','3/2')} + ${f('y','−2')} = 1</div><div class="step">⇒ <span class="ans">a = 3/2, b = −2</span></div>`);
+Q(3,'Find the distance of the point (−1, 1) from the line 12(x + 6) = 5(y − 2).',
+`<div class="step">12x + 72 = 5y − 10 ⇒ 12x − 5y + 82 = 0 &nbsp; (A=12, B=−5, C=82)</div><div class="step">d = ${f('|12(−1) + (−5)(1) + 82|','√(12² + 5²)')} = ${f('|−12 − 5 + 82|','√169')} = ${f('65','13')}</div><div class="step"><span class="ans">d = 5 units</span></div>`);
+Q(4,'Find the points on the x-axis whose distances from the line x/3 + y/4 = 1 are 4 units.',
+`<div class="step">Let the point be (a, 0). Line: 4x + 3y − 12 = 0</div><div class="step">4 = ${f('|4a + 3(0) − 12|','√(16 + 9)')} = ${f('|4a − 12|','5')} ⇒ |4a − 12| = 20</div><div class="step">4a − 12 = 20 ⇒ a = 8 &nbsp;&nbsp;|&nbsp;&nbsp; 4a − 12 = −20 ⇒ a = −2</div><div class="step"><span class="ans">Points: (8, 0) and (−2, 0)</span></div>`);
+Q('5 (i)','Find the distance between the parallel lines 15x + 8y − 34 = 0 and 15x + 8y + 31 = 0.',
+`<div class="step">d = ${f('|C₁ − C₂|','√(A² + B²)')} = ${f('|−34 − 31|','√(15² + 8²)')}</div><div class="step">= ${f('65','√(225 + 64)')} = ${f('65','√289')}</div><div class="step"><span class="ans">d = 65/17 units</span></div>`);
+Q('5 (ii)','Find the distance between the parallel lines l(x + y) + p = 0 and l(x + y) − r = 0.',
+`<div class="step">lx + ly + p = 0 and lx + ly − r = 0 ⇒ C₁ = p, C₂ = −r</div><div class="step">d = ${f('|p − (−r)|','√(l² + l²)')} = ${f('|p + r|','√2 |l|')}</div><div class="step"><span class="ans">d = ${f('1','√2')} | ${f('p + r','l')} |</span><br><span class="note">Note: the board's last line had p − r; the correct numerator is p + r.</span></div>`);
+Q(6,'Find the equation of the line parallel to 3x − 4y + 2 = 0 and passing through (−2, 3).',
+`<div class="step">y = ${f('3','4')}x + ${f('2','4')} ⇒ m = ${f('3','4')} (parallel lines have equal slopes)</div><div class="step">y − 3 = ${f('3','4')}(x + 2) ⇒ 4y − 12 = 3x + 6</div><div class="step"><span class="ans">3x − 4y + 18 = 0</span></div>`);
+Q(7,'Find the equation of the line perpendicular to x − 7y + 5 = 0 and having x-intercept 3.',
+`<div class="step">y = ${f('1','7')}x + ${f('5','7')} ⇒ m = ${f('1','7')}</div><div class="step">Perpendicular slope m = −7 (negative, inverse)</div><div class="step">x-intercept 3: y = m(x − d) ⇒ y = −7(x − 3) = −7x + 21</div><div class="step"><span class="ans">7x + y − 21 = 0</span><br><span class="note">Note: the board showed +21; −7(x − 3) gives +21 on the right, so the constant is −21.</span></div>`);
+Q(8,'Find the angle between the lines √3x + y = 1 and x + √3y = 1.',
+`<div class="step">l₁: y = −√3 x + 1 ⇒ m₁ = −√3 &nbsp;&nbsp; l₂: y = ${f('−1','√3')}x + ${f('1','√3')} ⇒ m₂ = ${f('−1','√3')}</div><div class="step">tan θ = | ${f('m₁ − m₂','1 + m₁m₂')} | = | ${f('−√3 + 1/√3','1 + (−√3)(−1/√3)')} | = | ${f('−2/√3','2')} |</div><div class="step">tan θ = ${f('1','√3')} = tan 30°</div><div class="step"><span class="ans">θ = 30°</span> &nbsp;(and its supplement 150°)</div>`);
+Q(9,'The line through (h, 3) and (4, 1) intersects the line 7x − 9y − 19 = 0 at right angle. Find h.',
+`<div class="step">m₁ = ${f('1 − 3','4 − h')} = ${f('−2','4 − h')} &nbsp;&nbsp; 7x − 9y − 19 = 0 ⇒ y = ${f('7','9')}x − ${f('19','9')} ⇒ m₂ = ${f('7','9')}</div><div class="step">m₁ × m₂ = −1 ⇒ ${f('−2','4 − h')} × ${f('7','9')} = −1 ⇒ −14 = −36 + 9h</div><div class="step"><span class="ans">h = ${f('22','9')}</span></div>`);
+
+const fig=(ox,oy,s,fn,cap,ax=1)=>{const w=380,h=280,X=x=>ox+x*s,Y=y=>oy-y*s,c='#6fe3ff',pk='#ff9fb0',P=(...a)=>a.map(v=>v.join(',')).join(' ');
+const ln=(a,b,e,d,col=c,dash=0)=>`<line x1="${X(a)}" y1="${Y(b)}" x2="${X(e)}" y2="${Y(d)}" stroke="${col}" stroke-width="3" ${dash?'stroke-dasharray="6 5"':''}/>`;
+const tx=(x,y,t,col='#fffbe0',an='start')=>`<text x="${X(x)}" y="${Y(y)}" fill="${col}" font-size="16" text-anchor="${an}" font-family="Cambria,Georgia,serif">${t}</text>`;
+const pt=(x,y,t,dx=8,dy=-8)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="#ffe14d"/><text x="${X(x)+dx}" y="${Y(y)+dy}" fill="#fffbe0" font-size="16" font-family="Cambria,Georgia,serif">${t}</text>`;
+const rt=(x,y,u,n,k=.35)=>`<polygon points="${P([X(x),Y(y)],[X(x+k*u[0]),Y(y+k*u[1])],[X(x+k*(u[0]+n[0])),Y(y+k*(u[1]+n[1]))],[X(x+k*n[0]),Y(y+k*n[1])])}" fill="none" stroke="#ffe14d" stroke-width="2"/>`;
+const axes=ax?`<g stroke="#ffe14d" stroke-width="2"><line x1="0" y1="${oy}" x2="${w}" y2="${oy}"/><line x1="${ox}" y1="0" x2="${ox}" y2="${h}"/></g><text x="${w-14}" y="${oy-6}" fill="#ffe14d" font-size="16">x</text><text x="${ox+8}" y="16" fill="#ffe14d" font-size="16">y</text>`:'';
+return `<figure class="fig"><svg viewBox="0 0 ${w} ${h}">${axes}${fn({X,Y,ln,pt,tx,rt,c,pk})}</svg><figcaption>${cap}</figcaption></figure>`};
+const F={},pi=`<polygon`;
+F.sec=fig(40,230,40,({ln,pt,tx})=>ln(1,1,8,5)+pt(1,1,'A(x₁,y₁)',-6,22)+pt(5.2,3.4,'P(x,y)',-10,24)+pt(8,5,'B(x₂,y₂)',-70,-12)+tx(3.2,1.7,'m','#ffe14d')+tx(6.6,3.7,'n','#ffe14d'),'Section formula: P divides AB in the ratio m : n');
+F.tri=fig(40,230,40,({X,Y,pt})=>`<polygon points="${X(1)},${Y(1)} ${X(6)},${Y(2)} ${X(3)},${Y(5)}" fill="rgba(255,225,77,.15)" stroke="#6fe3ff" stroke-width="3"/>`+pt(1,1,'A(x₁,y₁)',-10,22)+pt(6,2,'B(x₂,y₂)',8,8)+pt(3,5,'C(x₃,y₃)',8,-8),'Triangle ABC on the coordinate plane');
+F.ramp=fig(40,200,1,({ln,tx,pk})=>ln(0,0,280,0)+ln(280,0,280,140,pk)+ln(0,0,280,140)+tx(110,-20,'run = x₂ − x₁')+tx(275,60,'rise = y₂ − y₁',pk,'end')+tx(30,6,'θ','#ffe14d')+tx(40,-52,'m = tan θ = rise ÷ run','#ffe14d'),'Slope of a line',0);
+F.par=fig(100,160,30,({ln,tx})=>ln(-2,-1.9,6,3.7)+ln(-3,-0.6,4.5,4.65)+tx(6.1,3.7,'l₁ (m₁)')+tx(4.6,4.75,'l₂ (m₂)')+tx(1.3,0.35,'α','#ffe14d')+tx(-1.8,0.35,'β','#ffe14d'),'Parallel lines: α = β so m₁ = m₂');
+F.perp=fig(100,170,30,({ln,tx,rt})=>ln(-1.5,-2.5,5,4)+ln(0,5,6.5,-1.5)+rt(3,2,[.707,.707],[.707,-.707],.4)+tx(5.05,4,'l₁, m₁')+tx(.2,5.1,'l₂, m₂')+tx(1.2,.3,'α','#ffe14d')+tx(4.3,.4,'β','#ffe14d'),'Perpendicular lines: β = α + 90°, so m₁ × m₂ = −1');
+F.two=fig(120,170,30,({ln,pt})=>ln(-3,-2,6,4)+pt(-3,-2,'P(x₁,y₁)',8,6)+pt(6,4,'Q(x₂,y₂)',-70,-10)+pt(1.5,1,'R(x,y)',8,22),'Two-point form: R lies on line PQ');
+F.int=fig(60,200,40,({ln,pt})=>ln(-1,3.75,5,-.75)+pt(4,0,'(a, 0)',6,20)+pt(0,3,'(0, b)',8,-6),'Intercept form: x/a + y/b = 1');
+F.hv=fig(190,140,30,({ln,tx,pk})=>ln(-5.5,2.5,5.5,2.5)+ln(-5.5,-2.5,5.5,-2.5,pk)+ln(2.5,-4,2.5,4,'#ffe14d',1)+ln(-2.5,-4,-2.5,4,'#ffe14d',1)+tx(-5.4,2.9,'y = a')+tx(-5.4,-2.1,'y = −a')+tx(2.6,3.8,'x = a')+tx(-4.4,3.8,'x = −a'),'Horizontal and vertical lines');
+F.pt=fig(40,200,30,({ln,tx,pt,rt,pk})=>ln(-1,4.6,8,-.8)+ln(5,4.5,3.456,1.926,pk,1)+rt(3.456,1.926,[.857,-.514],[.514,.857],.4)+pt(5,4.5,'P(x₁,y₁)',8,-6)+pt(3.456,1.926,'M',8,20)+tx(.5,5.4,'Ax + By + C = 0'),'Distance PM of a point from a line');
+F.pl=fig(40,210,25,({ln,tx,rt,pk})=>ln(0,4,9,-1.4)+ln(0,7,9,1.6)+ln(3.456,1.926,4.779,4.131,pk)+rt(3.456,1.926,[.857,-.514],[.514,.857],.5)+tx(4.4,2.8,'d','#ffe14d')+tx(9.2,-1.2,'C₁')+tx(9.2,1.8,'C₂'),'Distance between parallel lines');
+F.q2a=fig(60,210,30,({ln,pt})=>ln(-.5,6.75,5,-1.5)+pt(4,0,'(4, 0)',4,20)+pt(0,6,'(0, 6)',8,4),'3x + 2y − 12 = 0: a = 4, b = 6');
+F.q2b=fig(80,130,30,({ln,pt})=>ln(-1.5,-4,4.5,4)+pt(1.5,0,'(3/2, 0)',6,-8)+pt(0,-2,'(0, −2)',8,4),'4x − 3y = 6: a = 3/2, b = −2');
+F.q4=fig(90,150,30,({ln,tx,pt,pk})=>ln(-.3,4.4,5,-2.667)+ln(8,0,4.8,-2.4,pk,1)+ln(-2,0,1.2,2.4,pk,1)+pt(8,0,'(8, 0)',-10,22)+pt(-2,0,'(−2, 0)',-30,22)+tx(6.4,-1.5,'d = 4',pk)+tx(-1.5,1.7,'d = 4',pk)+tx(.3,4.6,'4x+3y−12=0'),'Two points on the x-axis, each 4 units from the line');
+F.q6=fig(100,190,28,({ln,tx,pt})=>ln(-4,-2.5,4,3.5)+ln(-4,1.5,2.5,6.375)+pt(-2,3,'(−2, 3)',8,-6)+tx(4.1,3.6,'3x−4y+2=0')+tx(.3,6.4,'3x−4y+18=0'),'Required line (upper) is parallel to the given line');
+F.q7=fig(100,150,30,({ln,tx,pt,pk})=>ln(-2,-.33,5.5,2.17)+ln(2,3,4,-3,pk)+pt(3,0,'(3, 0)',6,18)+tx(5.6,2.3,'m = 1/7')+tx(3.9,-2.5,'m = −7',pk),'Perpendicular through x-intercept 3 (not to scale)');
+F.q8=fig(100,170,60,({ln,tx,pt})=>ln(-.8,2.386,1,-.732)+ln(-1.5,1.443,1.8,-.462)+pt(.366,.366,'',0,0)+tx(.45,.75,'θ = 30°','#ffe14d')+tx(1.05,-.7,'l₁')+tx(1.85,-.4,'l₂'),'√3x + y = 1 and x + √3y = 1 meet at 30°');
+F.q9=fig(40,170,40,({ln,tx,pt,rt})=>ln(1,-1.333,7,3.333)+ln(2,3.571,5,-.286,'#ff9fb0')+rt(4,1,[.789,.614],[-.614,.789],.3)+pt(4,1,'(4, 1)',8,18)+pt(2.444,3,'(h, 3)',-52,-8)+tx(4.6,3.3,'7x−9y−19=0'),'The line through (h,3) and (4,1) is ⟂ to the given line');
+const G={};const A=(i,...f)=>{G[i]=f};
+A(1,F.sec);A(2,F.tri,F.ramp,F.par);A(3,F.perp);A(4,F.two);A(5,F.int,F.hv);A(6,F.pt,F.pl);A(7,F.q2a,F.q2b);A(9,F.q4);A(10,F.pl);A(11,F.pl);A(12,F.q6);A(13,F.q7);A(14,F.q8);A(15,F.q9);
+Q(10,'Prove that the line through (x₁, y₁) and parallel to Ax + By + C = 0 is A(x − x₁) + B(y − y₁) = 0.',
+`<div class="step">Ax + By + C = 0 ⇒ y = −${f('A','B')}x − ${f('C','B')} ⇒ m = −${f('A','B')}</div><div class="step">Parallel line has the same slope and passes through (x₁, y₁):<br>y − y₁ = m(x − x₁) = −${f('A','B')}(x − x₁)</div><div class="step">B(y − y₁) = −A(x − x₁)</div><div class="step"><span class="ans">A(x − x₁) + B(y − y₁) = 0</span> &nbsp;Hence proved.</div>`);
+Q(11,'Two lines through (2, 3) intersect at an angle of 60°. If the slope of one line is 2, find the equation of the other line.',
+`<div class="step">tan θ = | ${f('m₁ − m₂','1 + m₁m₂')} | , &nbsp;θ = 60°, m₁ = 2</div><div class="step">√3 = ±${f('2 − m₂','1 + 2m₂')}</div><div class="step"><b>Case I (+):</b> √3(1 + 2m₂) = 2 − m₂ ⇒ m₂(2√3 + 1) = 2 − √3 ⇒ m₂ = ${f('2 − √3','2√3 + 1')}</div><div class="step">y − 3 = ${f('2 − √3','2√3 + 1')}(x − 2) ⇒ (2√3+1)(y − 3) = (2 − √3)(x − 2)</div><div class="step"><span class="ans">(√3 − 2)x + (2√3 + 1)y = 8√3 − 1</span></div><div class="step"><b>Case II (−):</b> m₂ = −${f('2 + √3','2√3 − 1')} ⇒ <span class="ans">(2 + √3)x + (2√3 − 1)y = 8√3 + 1</span><br><span class="note">The board stopped after Case I; Case II is added here for completeness.</span></div>`);
+Q(12,'Find the equation of the right bisector of the line segment joining (3, 4) and (−1, 2).',
+`<div class="step">Mid-point C = ( ${f('3 − 1','2')} , ${f('4 + 2','2')} ) = (1, 3)</div><div class="step">m₁ = ${f('2 − 4','−1 − 3')} = ${f('1','2')} &nbsp;⇒&nbsp; m₂ = −2 (perpendicular)</div><div class="step">y − 3 = −2(x − 1) ⇒ y − 3 = −2x + 2</div><div class="step"><span class="ans">2x + y = 5</span></div>`);
+Q(13,'Find the coordinates of the foot of the perpendicular from (−1, 3) to the line 3x − 4y − 16 = 0.',
+`<div class="step">Let the foot be (a, b). Line: y = ${f('3','4')}x − 4 ⇒ m₂ = ${f('3','4')}; &nbsp;m₁ = ${f('b − 3','a + 1')}</div><div class="step">m₁ × m₂ = −1 ⇒ ${f('b − 3','a + 1')} × ${f('3','4')} = −1 ⇒ 3b − 9 = −4a − 4<br>⇒ 4a + 3b = 5 …①</div><div class="step">(a, b) lies on the line: 3a − 4b = 16 …②</div><div class="step">① × 3: 12a + 9b = 15 &nbsp;&nbsp; ② × 4: 12a − 16b = 64<br>Subtract: 25b = −49 ⇒ b = −${f('49','25')}</div><div class="step">4a = 5 + ${f('147','25')} = ${f('272','25')} ⇒ a = ${f('68','25')}</div><div class="step"><span class="ans">Foot = ( ${f('68','25')} , −${f('49','25')} )</span></div>`);
+Q(14,'The perpendicular from the origin to the line y = mx + c meets it at (−1, 2). Find m and c.',
+`<div class="step">Slope of the perpendicular (O to P) = ${f('2 − 0','−1 − 0')} = −2</div><div class="step">m × (−2) = −1 ⇒ <span class="ans">m = ${f('1','2')}</span></div><div class="step">(−1, 2) lies on the line: 2 = ${f('1','2')}(−1) + c ⇒ c = 2 + ${f('1','2')} = ${f('5','2')}</div><div class="step"><span class="ans">c = ${f('5','2')}</span></div>`);
+Q(15,'If p and q are the perpendicular lengths from the origin to x cosθ − y sinθ = k cos2θ and x secθ + y cosecθ = k, prove p² + 4q² = k².',
+`<div class="step">① x cosθ − y sinθ − k cos2θ = 0 ⇒ p = ${f('|−k cos2θ|','√(cos²θ + sin²θ)')} = |k cos2θ|</div><div class="step">② x secθ + y cosecθ − k = 0 ⇒ q = ${f('k','√(sec²θ + cosec²θ)')}</div><div class="step">LHS = p² + 4q² = k²cos²2θ + ${f('4k²','sec²θ + cosec²θ')}</div><div class="step">sec²θ + cosec²θ = ${f('1','cos²θ')} + ${f('1','sin²θ')} = ${f('sin²θ + cos²θ','cos²θ sin²θ')} = ${f('1','cos²θ sin²θ')}</div><div class="step">LHS = k²cos²2θ + 4k² sin²θ cos²θ = k²cos²2θ + k²(2 sinθ cosθ)²</div><div class="step">= k²cos²2θ + k²sin²2θ = k²[cos²2θ + sin²2θ] = <span class="ans">k² = RHS</span> &nbsp;Hence proved.</div>`);
+Q(16,'Triangle ABC has A(2, 3), B(4, −1), C(1, 2). Find the equation and length of the altitude from A.',
+`<div class="step">Slope of BC = ${f('2 + 1','1 − 4')} = ${f('3','−3')} = −1 &nbsp;⇒&nbsp; slope of altitude AD = 1</div><div class="step">y − 3 = 1(x − 2) ⇒ <span class="ans">x − y + 1 = 0</span></div><div class="step">BC: y + 1 = −1(x − 4) ⇒ x + y − 3 = 0</div><div class="step">Length = distance of A(2, 3) from BC = | ${f('1(2) + 1(3) − 3','√(1² + 1²)')} | = ${f('2','√2')}</div><div class="step"><span class="ans">AD = √2 units</span><br><span class="note">Check: the foot D coincides with C, so ∠C = 90° and AD = AC = √2. (The board figure is only a schematic.)</span></div>`);
+Q(17,'If p is the length of the perpendicular from the origin to the line with intercepts a and b, show that 1/p² = 1/a² + 1/b².',
+`<div class="step">${f('x','a')} + ${f('y','b')} = 1 ⇒ bx + ay − ab = 0</div><div class="step">p = | ${f('b(0) + a(0) − ab','√(b² + a²)')} | ⇒ p² = ${f('a²b²','a² + b²')}</div><div class="step">${f('1','p²')} = ${f('a² + b²','a²b²')} = ${f('a²','a²b²')} + ${f('b²','a²b²')}</div><div class="step"><span class="ans">${f('1','p²')} = ${f('1','b²')} + ${f('1','a²')}</span> &nbsp;Hence proved.</div>`);
+F.q10=fig(100,160,30,({ln,pt,tx})=>ln(-3,-1.5,6,3)+ln(-3,.5,5,4.5,'#ff9fb0')+pt(1,2.5,'(x₁, y₁)',8,18)+tx(4.2,2.2,'Ax+By+C=0')+tx(1.5,4.7,'parallel line','#ff9fb0'),'Parallel line through (x₁, y₁)');
+F.q11=fig(60,200,30,({ln,pt,tx})=>ln(.5,0,3.5,6)+ln(-.5,2.85,6,3.24,'#ff9fb0')+pt(2,3,'(2, 3)',-54,22)+tx(2.5,3.4,'60°','#ffe14d')+tx(3.4,5.6,'m₁ = 2')+tx(4.5,2.6,'m₂','#ff9fb0'),'Two lines through (2, 3) at 60° (Case I drawn)');
+F.q12=fig(100,210,30,({ln,pt,rt})=>ln(-1,2,3,4)+ln(-.5,6,3,-1,'#ff9fb0')+rt(1,3,[.894,.447],[-.447,.894],.4)+pt(3,4,'A(3, 4)',-10,-10)+pt(-1,2,'B(−1, 2)',-8,20)+pt(1,3,'C(1, 3)',10,20),'Right bisector 2x + y = 5');
+F.q13=fig(70,120,25,({ln,pt,rt,tx})=>ln(-1,-4.75,5,-.25)+ln(-1,3,2.72,-1.96,'#ff9fb0',1)+rt(2.72,-1.96,[.8,.6],[-.6,.8],.4)+pt(-1,3,'(−1, 3)',8,-6)+pt(2.72,-1.96,'(68/25, −49/25)',8,22)+tx(3.2,1,'3x−4y−16=0'),'Foot of the perpendicular from (−1, 3)');
+F.q14=fig(140,200,30,({ln,pt,rt,tx})=>ln(-4,.5,3,4)+ln(0,0,-1,2,'#ff9fb0',1)+rt(-1,2,[.894,.447],[.447,-.894],.35)+pt(0,0,'O (0, 0)',6,20)+pt(-1,2,'(−1, 2)',-62,-8)+tx(.3,4,'y = mx + c'),'Perpendicular from the origin meets the line at (−1, 2)');
+F.q16=fig(40,170,40,({X,Y,pt,rt})=>`<polygon points="${X(2)},${Y(3)} ${X(4)},${Y(-1)} ${X(1)},${Y(2)}" fill="rgba(255,225,77,.15)" stroke="#6fe3ff" stroke-width="3"/>`+rt(1,2,[.707,-.707],[.707,.707],.3)+pt(2,3,'A(2, 3)',8,-6)+pt(4,-1,'B(4, −1)',8,4)+pt(1,2,'C(1, 2)',-62,6),'Altitude from A meets BC at D = C (∠C = 90°)');
+F.q17=fig(60,200,40,({ln,pt,rt,tx})=>ln(-.5,3.375,4.5,-.375)+ln(0,0,1.44,1.92,'#ff9fb0',1)+rt(1.44,1.92,[.8,-.6],[-.6,-.8],.3)+pt(4,0,'(a, 0)',4,20)+pt(0,3,'(0, b)',8,-4)+tx(.35,1.2,'p','#ff9fb0'),'p = perpendicular from the origin to the line');
+A(16,F.q10);A(17,F.q11);A(18,F.q12);A(19,F.q13);A(20,F.q14);A(22,F.q16);A(23,F.q17);
+let i=0,k=0,dj=0;const ov=document.getElementById('ov'),ovb=document.getElementById('ovb'),dn=document.getElementById('dn'),dp=document.getElementById('dp'),dxb=document.getElementById('dx');
+function rd(){ovb.innerHTML=G[i][dj];dn.textContent='Diagram '+(dj+1)+' / '+G[i].length;dp.disabled=dj==0;dxb.disabled=dj==G[i].length-1}
+function dstep(d){dj=Math.max(0,Math.min(G[i].length-1,dj+d));rd()}
+document.getElementById('d').onclick=()=>{dj=0;ov.hidden=false;rd()};dp.onclick=()=>dstep(-1);dxb.onclick=()=>dstep(1);document.getElementById('dc').onclick=()=>{ov.hidden=true};const sl=document.getElementById('slide'),nn=document.getElementById('n');
+function show(){sl.innerHTML=S[i];k=0;document.getElementById('d').style.display=G[i]?'':'none';nn.textContent=(i+1)+' / '+S.length;sl.scrollTop=0}
+function next(){const st=sl.querySelectorAll('.step');if(k<st.length){st[k++].classList.add('on')}else if(i<S.length-1){i++;show()}}
+function prev(){const st=sl.querySelectorAll('.step');if(k>0){st[--k].classList.remove('on')}else if(i>0){i--;show();sl.querySelectorAll('.step').forEach(e=>e.classList.add('on'));k=sl.querySelectorAll('.step').length}}
+document.getElementById('x').onclick=next;document.getElementById('p').onclick=prev;
+document.addEventListener('keydown',e=>{if(!ov.hidden){if(e.key==='ArrowRight')dstep(1);else if(e.key==='ArrowLeft')dstep(-1);else if(e.key==='Escape')ov.hidden=true;e.preventDefault();return}if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}});
+show();
+</script></body></html>
